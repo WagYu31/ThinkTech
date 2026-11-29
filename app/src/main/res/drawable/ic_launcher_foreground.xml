@@ -1,19 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- ThinkTech Satellite Dot -->
-    <path
-        android:fillColor="#3256F2"
-        android:pathData="M 63.72,37.67 m -10.0,0 a 10.0,10.0 0 1,0 20.0,0 a 10.0,10.0 0 1,0 -20.0,0" />
+    <group
+        android:scaleX="0.78"
+        android:scaleY="0.78"
+        android:translateX="27.5"
+        android:translateY="29.8">
 
-    <!-- ThinkTech Main Ring -->
-    <path
-        android:strokeColor="#3256F2"
-        android:strokeWidth="8.86"
-        android:fillColor="#00000000"
-        android:pathData="M 52.69,62.96 m -13.38,0 a 13.38,13.38 0 1,0 26.76,0 a 13.38,13.38 0 1,0 -26.76,0" />
+        <!-- Official ThinkTech House + T Cutout -->
+        <path
+            android:fillColor="#0A59F7"
+            android:fillType="evenOdd"
+            android:pathData="M28.7,9 Q30,7.9 31.3,9 L53,28 Q54,29 54,30.5 L54,50 A6,6 0 0,1 48,56 L12,56 A6,6 0 0,1 6,50 L6,30.5 Q6,29 7,28 Z M22.75,28.5 L37.25,28.5 A3.75,3.75 0 0,1 37.25,36 L33.75,36 L33.75,44.25 A3.75,3.75 0 0,1 26.25,44.25 L26.25,36 L22.75,36 A3.75,3.75 0 0,1 22.75,28.5 Z" />
 
+        <!-- Wireless Signal Dot -->
+        <path
+            android:fillColor="#00A8D8"
+            android:pathData="M50,16 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+
+        <!-- Inner Wireless Arc -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M50,8 A8,8 0 0,1 58,16"
+            android:strokeColor="#00A8D8"
+            android:strokeLineCap="round"
+            android:strokeWidth="3.5" />
+
+        <!-- Outer Wireless Arc -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M50,1.5 A14.5,14.5 0 0,1 64.5,16"
+            android:strokeColor="#00A8D8"
+            android:strokeLineCap="round"
+            android:strokeWidth="3.5" />
+    </group>
 </vector>
