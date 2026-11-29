@@ -1164,6 +1164,10 @@ class MainActivity : AppCompatActivity() {
         binding.btnSmartFabAdd.setOnClickListener(openNewSchedule)
         binding.btnSmartAddHeader.setOnClickListener(openNewSchedule)
         binding.btnSmartAddScheduleInline.setOnClickListener(openNewSchedule)
+        binding.cardSmartAutomationTeaser.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            selectSmartSubTab(automationMode = true)
+        }
         binding.btnSmartLogHeader.setOnClickListener {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             selectSmartSubTab(automationMode = true)
@@ -1261,26 +1265,46 @@ class MainActivity : AppCompatActivity() {
         binding.panelSmartAutomation.visibility = if (automationMode) View.VISIBLE else View.GONE
         binding.panelSmartTapToRun.visibility = if (automationMode) View.GONE else View.VISIBLE
 
-        val activeBg = R.drawable.bg_lamp_tab_active
-        val inactiveInk = Color.parseColor("#5E6674")
+        val activeBg = R.drawable.bg_ios_segment_active
+        val activeInk = Color.parseColor("#1D1D1F")
+        val inactiveInk = Color.parseColor("#6E6E73")
+        val activeFont = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_display_semibold)
+        val inactiveFont = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.inter_text_medium)
+        val activeElevation = resources.displayMetrics.density * 1f
+
         if (automationMode) {
             binding.tabSmartAutomation.setBackgroundResource(activeBg)
-            binding.tabSmartAutomation.setTextColor(Color.WHITE)
+            binding.tabSmartAutomation.setTextColor(activeInk)
+            binding.tabSmartAutomation.typeface = activeFont
+            binding.tabSmartAutomation.elevation = activeElevation
+
             binding.tabSmartTapToRun.background = null
             binding.tabSmartTapToRun.setTextColor(inactiveInk)
+            binding.tabSmartTapToRun.typeface = inactiveFont
+            binding.tabSmartTapToRun.elevation = 0f
         } else {
             binding.tabSmartTapToRun.setBackgroundResource(activeBg)
-            binding.tabSmartTapToRun.setTextColor(Color.WHITE)
+            binding.tabSmartTapToRun.setTextColor(activeInk)
+            binding.tabSmartTapToRun.typeface = activeFont
+            binding.tabSmartTapToRun.elevation = activeElevation
+
             binding.tabSmartAutomation.background = null
             binding.tabSmartAutomation.setTextColor(inactiveInk)
+            binding.tabSmartAutomation.typeface = inactiveFont
+            binding.tabSmartAutomation.elevation = 0f
         }
     }
 
     private fun refreshSmartAutomations() {
         val schedules = SmartScheduleStore.loadAll(this)
         val activeCount = schedules.count { it.enabled }
-        binding.tvSmartSubtitle.text = "6 pintasan instan • $activeCount jadwal aktif"
+        binding.tvSmartSubtitle.text = "6 skenario instan • $activeCount jadwal aktif"
         binding.tvSmartScheduleCountBadge.text = "$activeCount Aktif"
+        binding.tvSmartAutomationTeaser.text = if (activeCount > 0) {
+            "$activeCount jadwal berjalan otomatis di latar belakang"
+        } else {
+            "Ketuk untuk mengatur jadwal perangkat otomatis"
+        }
 
         val container = binding.layoutSmartScheduleList
         container.removeAllViews()
@@ -1306,6 +1330,7 @@ class MainActivity : AppCompatActivity() {
         tvTime.text = schedule.formattedTime()
         tvTime.alpha = if (schedule.enabled) 1f else 0.45f
         tvBadge.text = if (schedule.turnOn) "ON" else "OFF"
+        tvBadge.setBackgroundResource(if (schedule.turnOn) R.drawable.bg_icon_badge_sapphire else R.drawable.bg_icon_badge_rose)
         tvBadge.setTextColor(Color.parseColor(if (schedule.turnOn) "#0A59F7" else "#DC2626"))
         tvTarget.text = schedule.actionSummary()
         tvRepeat.text = "${schedule.repeatSummary()} • Otomasi Cloud"

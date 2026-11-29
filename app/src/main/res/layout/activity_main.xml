@@ -882,12 +882,12 @@
 
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-        <!-- ================= TAB 2: SMART (APPLE HOME × HUAWEI HARMONYOS AUTOMATION STUDIO) ================= -->
+        <!-- ================= TAB 2: SMART (APPLE HOME iOS 18 × HUAWEI HARMONYOS STUDIO) ================= -->
         <FrameLayout
             android:id="@+id/tabSmartContent"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/harmony_canvas"
+            android:background="#F5F6F8"
             android:visibility="gone">
 
             <ScrollView
@@ -901,12 +901,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingStart="16dp"
-                    android:paddingTop="14dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="104dp">
+                    android:paddingStart="18dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="96dp">
 
-                    <!-- Editorial Smart Header Row -->
+                    <!-- Apple iOS 18 Editorial Navigation Header -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -929,20 +929,20 @@
                                     android:id="@+id/tvSmartHomeTitle"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/plus_jakarta_sans_bold"
-                                    android:letterSpacing="-0.03"
+                                    android:fontFamily="@font/inter_display_bold"
+                                    android:letterSpacing="-0.032"
                                     android:text="Rumah Saya"
-                                    android:textColor="@color/harmony_ink"
-                                    android:textSize="25sp" />
+                                    android:textColor="#1D1D1F"
+                                    android:textSize="27sp" />
 
                                 <ImageView
-                                    android:layout_width="17dp"
-                                    android:layout_height="17dp"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
                                     android:layout_marginStart="5dp"
                                     android:layout_marginTop="2dp"
                                     android:rotation="270"
                                     android:src="@drawable/ic_chevron_left"
-                                    app:tint="@color/harmony_ink_secondary" />
+                                    app:tint="#86868B" />
                             </LinearLayout>
 
                             <TextView
@@ -950,27 +950,27 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:fontFamily="@font/plus_jakarta_sans_medium"
-                                android:text="6 pintasan instan • 2 jadwal aktif"
-                                android:textColor="@color/harmony_ink_secondary"
-                                android:textSize="12.5sp" />
+                                android:fontFamily="@font/inter_text_regular"
+                                android:text="6 skenario instan • 2 jadwal aktif"
+                                android:textColor="#6E6E73"
+                                android:textSize="13sp" />
                         </LinearLayout>
 
                         <FrameLayout
                             android:id="@+id/btnSmartLogHeader"
                             android:layout_width="38dp"
                             android:layout_height="38dp"
-                            android:background="@drawable/bg_harmony_circle_btn"
+                            android:background="@drawable/bg_auth_back_pill"
                             android:clickable="true"
                             android:focusable="true">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
                                 android:layout_gravity="center"
                                 android:contentDescription="Riwayat Otomasi"
                                 android:src="@drawable/ic_tuya_schedule"
-                                app:tint="@color/harmony_ink" />
+                                app:tint="#1D1D1F" />
                         </FrameLayout>
 
                         <FrameLayout
@@ -978,28 +978,28 @@
                             android:layout_width="38dp"
                             android:layout_height="38dp"
                             android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_harmony_circle_btn"
+                            android:background="@drawable/bg_auth_back_pill"
                             android:clickable="true"
                             android:focusable="true">
 
                             <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
                                 android:layout_gravity="center"
                                 android:contentDescription="Tambah Jadwal"
                                 android:src="@drawable/ic_smart_plus"
-                                app:tint="@color/harmony_blue" />
+                                app:tint="#0A59F7" />
                         </FrameLayout>
                     </LinearLayout>
 
-                    <!-- Unified Obsidian-on-Mist 2-Segment Switcher (Otomasi | Sekali Sentuh) -->
+                    <!-- Native iOS 18 White-on-Mist Segmented Control (Otomasi | Sekali Sentuh) -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="44dp"
-                        android:layout_marginTop="16dp"
-                        android:background="@drawable/bg_pair_tab_track"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/bg_ios_segment_track"
                         android:orientation="horizontal"
-                        android:padding="3.5dp">
+                        android:padding="3dp">
 
                         <TextView
                             android:id="@+id/tabSmartAutomation"
@@ -1008,37 +1008,51 @@
                             android:layout_weight="1"
                             android:clickable="true"
                             android:focusable="true"
-                            android:fontFamily="@font/plus_jakarta_sans_semibold"
+                            android:fontFamily="@font/inter_text_medium"
                             android:gravity="center"
+                            android:letterSpacing="-0.01"
                             android:text="Otomasi"
-                            android:textColor="@color/harmony_ink_secondary"
-                            android:textSize="13sp" />
+                            android:textColor="#6E6E73"
+                            android:textSize="13.5sp" />
 
                         <TextView
                             android:id="@+id/tabSmartTapToRun"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_lamp_tab_active"
+                            android:background="@drawable/bg_ios_segment_active"
                             android:clickable="true"
+                            android:elevation="1dp"
                             android:focusable="true"
-                            android:fontFamily="@font/plus_jakarta_sans_semibold"
+                            android:fontFamily="@font/inter_display_semibold"
                             android:gravity="center"
+                            android:letterSpacing="-0.01"
                             android:text="Sekali Sentuh"
-                            android:textColor="#FFFFFF"
-                            android:textSize="13sp" />
+                            android:textColor="#1D1D1F"
+                            android:textSize="13.5sp" />
                     </LinearLayout>
 
-                    <!-- SUB-TAB A: QUIET-LUXURY CERAMIC OPTICAL LIGHT-FIELD SCENE GRID -->
+                    <!-- SUB-TAB A: APPLE HOME MONOCHROME PORCELAIN CERAMIC SCENES -->
                     <LinearLayout
                         android:id="@+id/panelSmartTapToRun"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="20dp"
                         android:orientation="vertical"
                         android:visibility="visible">
 
-                        <!-- Row 1: Nyalakan Lampu Cepat (Warm Daylight) & Persiapan Tidur (Sapphire) -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginBottom="10dp"
+                            android:fontFamily="@font/inter_display_semibold"
+                            android:letterSpacing="0.01"
+                            android:text="Skenario Instan"
+                            android:textColor="#6E6E73"
+                            android:textSize="13sp" />
+
+                        <!-- Row 1: Lampu Cepat ON & Persiapan Tidur -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -1047,54 +1061,54 @@
                             <LinearLayout
                                 android:id="@+id/btnRunSceneLightsOn"
                                 android:layout_width="0dp"
-                                android:layout_height="152dp"
+                                android:layout_height="118dp"
                                 android:layout_weight="1"
-                                android:background="@drawable/bg_smart_grad_amber"
+                                android:background="@drawable/bg_apple_scene_tile"
                                 android:clickable="true"
-                                android:elevation="1.5dp"
+                                android:elevation="0dp"
                                 android:focusable="true"
                                 android:orientation="vertical"
-                                android:padding="16dp">
+                                android:padding="14dp">
 
                                 <RelativeLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
 
                                     <FrameLayout
-                                        android:layout_width="42dp"
-                                        android:layout_height="42dp"
+                                        android:layout_width="38dp"
+                                        android:layout_height="38dp"
                                         android:layout_alignParentStart="true"
-                                        android:background="@drawable/bg_smart_white_circle"
-                                        android:elevation="1dp">
+                                        android:background="@drawable/bg_icon_badge_amber">
 
                                         <ImageView
-                                            android:layout_width="21dp"
-                                            android:layout_height="21dp"
+                                            android:layout_width="19dp"
+                                            android:layout_height="19dp"
                                             android:layout_gravity="center"
                                             android:src="@drawable/ic_lamp_brightness"
                                             app:tint="#D97706" />
                                     </FrameLayout>
 
                                     <FrameLayout
-                                        android:layout_width="26dp"
-                                        android:layout_height="26dp"
+                                        android:layout_width="28dp"
+                                        android:layout_height="28dp"
                                         android:layout_alignParentEnd="true"
-                                        android:layout_centerVertical="true">
+                                        android:layout_centerVertical="true"
+                                        android:background="@drawable/bg_scene_run_pill">
 
                                         <ImageView
                                             android:id="@+id/ivSceneLightsOnArrow"
-                                            android:layout_width="17dp"
-                                            android:layout_height="17dp"
+                                            android:layout_width="11dp"
+                                            android:layout_height="11dp"
                                             android:layout_gravity="center"
-                                            android:rotation="180"
-                                            android:src="@drawable/ic_chevron_left"
-                                            app:tint="#A8B0BE" />
+                                            android:layout_marginStart="1dp"
+                                            android:src="@drawable/ic_scene_play"
+                                            app:tint="#6E6E73" />
 
                                         <ProgressBar
                                             android:id="@+id/pbSceneLightsOn"
                                             style="?android:attr/progressBarStyleSmall"
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="16dp"
+                                            android:layout_height="16dp"
                                             android:layout_gravity="center"
                                             android:indeterminateTint="#D97706"
                                             android:visibility="gone" />
@@ -1109,76 +1123,80 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/plus_jakarta_sans_bold"
-                                    android:letterSpacing="-0.02"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_display_semibold"
+                                    android:letterSpacing="-0.025"
+                                    android:maxLines="1"
                                     android:text="Lampu Cepat ON"
-                                    android:textColor="@color/harmony_ink"
+                                    android:textColor="#1D1D1F"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/plus_jakarta_sans_medium"
-                                    android:text="Nyalakan semua • 1 tugas"
-                                    android:textColor="@color/harmony_ink_secondary"
-                                    android:textSize="11.5sp" />
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_text_regular"
+                                    android:maxLines="1"
+                                    android:text="Nyalakan semua • 1 aksi"
+                                    android:textColor="#86868B"
+                                    android:textSize="12sp" />
                             </LinearLayout>
 
                             <LinearLayout
                                 android:id="@+id/btnRunSceneSleep"
                                 android:layout_width="0dp"
-                                android:layout_height="152dp"
-                                android:layout_marginStart="12dp"
+                                android:layout_height="118dp"
+                                android:layout_marginStart="10dp"
                                 android:layout_weight="1"
-                                android:background="@drawable/bg_smart_grad_ocean"
+                                android:background="@drawable/bg_apple_scene_tile"
                                 android:clickable="true"
-                                android:elevation="1.5dp"
+                                android:elevation="0dp"
                                 android:focusable="true"
                                 android:orientation="vertical"
-                                android:padding="16dp">
+                                android:padding="14dp">
 
                                 <RelativeLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
 
                                     <FrameLayout
-                                        android:layout_width="42dp"
-                                        android:layout_height="42dp"
+                                        android:layout_width="38dp"
+                                        android:layout_height="38dp"
                                         android:layout_alignParentStart="true"
-                                        android:background="@drawable/bg_smart_white_circle"
-                                        android:elevation="1dp">
+                                        android:background="@drawable/bg_icon_badge_sapphire">
 
                                         <ImageView
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="19dp"
+                                            android:layout_height="19dp"
                                             android:layout_gravity="center"
                                             android:src="@drawable/ic_scene_sleep"
-                                            app:tint="@color/harmony_blue" />
+                                            app:tint="#0A59F7" />
                                     </FrameLayout>
 
                                     <FrameLayout
-                                        android:layout_width="26dp"
-                                        android:layout_height="26dp"
+                                        android:layout_width="28dp"
+                                        android:layout_height="28dp"
                                         android:layout_alignParentEnd="true"
-                                        android:layout_centerVertical="true">
+                                        android:layout_centerVertical="true"
+                                        android:background="@drawable/bg_scene_run_pill">
 
                                         <ImageView
                                             android:id="@+id/ivSceneSleepArrow"
-                                            android:layout_width="17dp"
-                                            android:layout_height="17dp"
+                                            android:layout_width="11dp"
+                                            android:layout_height="11dp"
                                             android:layout_gravity="center"
-                                            android:rotation="180"
-                                            android:src="@drawable/ic_chevron_left"
-                                            app:tint="#A8B0BE" />
+                                            android:layout_marginStart="1dp"
+                                            android:src="@drawable/ic_scene_play"
+                                            app:tint="#6E6E73" />
 
                                         <ProgressBar
                                             android:id="@+id/pbSceneSleep"
                                             style="?android:attr/progressBarStyleSmall"
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="16dp"
+                                            android:layout_height="16dp"
                                             android:layout_gravity="center"
-                                            android:indeterminateTint="@color/harmony_blue"
+                                            android:indeterminateTint="#0A59F7"
                                             android:visibility="gone" />
                                     </FrameLayout>
                                 </RelativeLayout>
@@ -1191,83 +1209,87 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/plus_jakarta_sans_bold"
-                                    android:letterSpacing="-0.02"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_display_semibold"
+                                    android:letterSpacing="-0.025"
+                                    android:maxLines="1"
                                     android:text="Persiapan Tidur"
-                                    android:textColor="@color/harmony_ink"
+                                    android:textColor="#1D1D1F"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/plus_jakarta_sans_medium"
-                                    android:text="Redupkan ruang • 2 tugas"
-                                    android:textColor="@color/harmony_ink_secondary"
-                                    android:textSize="11.5sp" />
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_text_regular"
+                                    android:maxLines="1"
+                                    android:text="Redupkan ruang • 2 aksi"
+                                    android:textColor="#86868B"
+                                    android:textSize="12sp" />
                             </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Row 2: Pulang ke Rumah (Sage Emerald) & Mode Produktif (Indigo Mist) -->
+                        <!-- Row 2: Pulang ke Rumah & Mode Produktif -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
+                            android:layout_marginTop="10dp"
                             android:orientation="horizontal">
 
                             <LinearLayout
                                 android:id="@+id/btnRunSceneHome"
                                 android:layout_width="0dp"
-                                android:layout_height="152dp"
+                                android:layout_height="118dp"
                                 android:layout_weight="1"
-                                android:background="@drawable/bg_smart_grad_emerald"
+                                android:background="@drawable/bg_apple_scene_tile"
                                 android:clickable="true"
-                                android:elevation="1.5dp"
+                                android:elevation="0dp"
                                 android:focusable="true"
                                 android:orientation="vertical"
-                                android:padding="16dp">
+                                android:padding="14dp">
 
                                 <RelativeLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
 
                                     <FrameLayout
-                                        android:layout_width="42dp"
-                                        android:layout_height="42dp"
+                                        android:layout_width="38dp"
+                                        android:layout_height="38dp"
                                         android:layout_alignParentStart="true"
-                                        android:background="@drawable/bg_smart_white_circle"
-                                        android:elevation="1dp">
+                                        android:background="@drawable/bg_icon_badge_sage">
 
                                         <ImageView
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="19dp"
+                                            android:layout_height="19dp"
                                             android:layout_gravity="center"
                                             android:src="@drawable/ic_scene_home"
-                                            app:tint="#00A876" />
+                                            app:tint="#0D9488" />
                                     </FrameLayout>
 
                                     <FrameLayout
-                                        android:layout_width="26dp"
-                                        android:layout_height="26dp"
+                                        android:layout_width="28dp"
+                                        android:layout_height="28dp"
                                         android:layout_alignParentEnd="true"
-                                        android:layout_centerVertical="true">
+                                        android:layout_centerVertical="true"
+                                        android:background="@drawable/bg_scene_run_pill">
 
                                         <ImageView
                                             android:id="@+id/ivSceneHomeArrow"
-                                            android:layout_width="17dp"
-                                            android:layout_height="17dp"
+                                            android:layout_width="11dp"
+                                            android:layout_height="11dp"
                                             android:layout_gravity="center"
-                                            android:rotation="180"
-                                            android:src="@drawable/ic_chevron_left"
-                                            app:tint="#A8B0BE" />
+                                            android:layout_marginStart="1dp"
+                                            android:src="@drawable/ic_scene_play"
+                                            app:tint="#6E6E73" />
 
                                         <ProgressBar
                                             android:id="@+id/pbSceneHome"
                                             style="?android:attr/progressBarStyleSmall"
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="16dp"
+                                            android:layout_height="16dp"
                                             android:layout_gravity="center"
-                                            android:indeterminateTint="#00A876"
+                                            android:indeterminateTint="#0D9488"
                                             android:visibility="gone" />
                                     </FrameLayout>
                                 </RelativeLayout>
@@ -1280,74 +1302,78 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/plus_jakarta_sans_bold"
-                                    android:letterSpacing="-0.02"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_display_semibold"
+                                    android:letterSpacing="-0.025"
+                                    android:maxLines="1"
                                     android:text="Pulang ke Rumah"
-                                    android:textColor="@color/harmony_ink"
+                                    android:textColor="#1D1D1F"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/plus_jakarta_sans_medium"
-                                    android:text="Aktifkan utama • 3 tugas"
-                                    android:textColor="@color/harmony_ink_secondary"
-                                    android:textSize="11.5sp" />
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_text_regular"
+                                    android:maxLines="1"
+                                    android:text="Aktifkan utama • 3 aksi"
+                                    android:textColor="#86868B"
+                                    android:textSize="12sp" />
                             </LinearLayout>
 
                             <LinearLayout
                                 android:id="@+id/btnRunSceneFocus"
                                 android:layout_width="0dp"
-                                android:layout_height="152dp"
-                                android:layout_marginStart="12dp"
+                                android:layout_height="118dp"
+                                android:layout_marginStart="10dp"
                                 android:layout_weight="1"
-                                android:background="@drawable/bg_smart_grad_violet"
+                                android:background="@drawable/bg_apple_scene_tile"
                                 android:clickable="true"
-                                android:elevation="1.5dp"
+                                android:elevation="0dp"
                                 android:focusable="true"
                                 android:orientation="vertical"
-                                android:padding="16dp">
+                                android:padding="14dp">
 
                                 <RelativeLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
 
                                     <FrameLayout
-                                        android:layout_width="42dp"
-                                        android:layout_height="42dp"
+                                        android:layout_width="38dp"
+                                        android:layout_height="38dp"
                                         android:layout_alignParentStart="true"
-                                        android:background="@drawable/bg_smart_white_circle"
-                                        android:elevation="1dp">
+                                        android:background="@drawable/bg_icon_badge_indigo">
 
                                         <ImageView
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="19dp"
+                                            android:layout_height="19dp"
                                             android:layout_gravity="center"
                                             android:src="@drawable/ic_lamp_bulb_mini"
                                             app:tint="#4F46E5" />
                                     </FrameLayout>
 
                                     <FrameLayout
-                                        android:layout_width="26dp"
-                                        android:layout_height="26dp"
+                                        android:layout_width="28dp"
+                                        android:layout_height="28dp"
                                         android:layout_alignParentEnd="true"
-                                        android:layout_centerVertical="true">
+                                        android:layout_centerVertical="true"
+                                        android:background="@drawable/bg_scene_run_pill">
 
                                         <ImageView
                                             android:id="@+id/ivSceneFocusArrow"
-                                            android:layout_width="17dp"
-                                            android:layout_height="17dp"
+                                            android:layout_width="11dp"
+                                            android:layout_height="11dp"
                                             android:layout_gravity="center"
-                                            android:rotation="180"
-                                            android:src="@drawable/ic_chevron_left"
-                                            app:tint="#A8B0BE" />
+                                            android:layout_marginStart="1dp"
+                                            android:src="@drawable/ic_scene_play"
+                                            app:tint="#6E6E73" />
 
                                         <ProgressBar
                                             android:id="@+id/pbSceneFocus"
                                             style="?android:attr/progressBarStyleSmall"
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="16dp"
+                                            android:layout_height="16dp"
                                             android:layout_gravity="center"
                                             android:indeterminateTint="#4F46E5"
                                             android:visibility="gone" />
@@ -1362,81 +1388,85 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/plus_jakarta_sans_bold"
-                                    android:letterSpacing="-0.02"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_display_semibold"
+                                    android:letterSpacing="-0.025"
+                                    android:maxLines="1"
                                     android:text="Mode Produktif"
-                                    android:textColor="@color/harmony_ink"
+                                    android:textColor="#1D1D1F"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/plus_jakarta_sans_medium"
-                                    android:text="Cahaya fokus • 1 tugas"
-                                    android:textColor="@color/harmony_ink_secondary"
-                                    android:textSize="11.5sp" />
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_text_regular"
+                                    android:maxLines="1"
+                                    android:text="Cahaya fokus • 1 aksi"
+                                    android:textColor="#86868B"
+                                    android:textSize="12sp" />
                             </LinearLayout>
                         </LinearLayout>
 
-                        <!-- Row 3: Tinggalkan Rumah (Muted Crimson) & Hemat Energi (Alpine Aqua) -->
+                        <!-- Row 3: Tinggalkan Rumah & Hemat Energi -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
+                            android:layout_marginTop="10dp"
                             android:orientation="horizontal">
 
                             <LinearLayout
                                 android:id="@+id/btnRunSceneLeave"
                                 android:layout_width="0dp"
-                                android:layout_height="152dp"
+                                android:layout_height="118dp"
                                 android:layout_weight="1"
-                                android:background="@drawable/bg_smart_grad_coral"
+                                android:background="@drawable/bg_apple_scene_tile"
                                 android:clickable="true"
-                                android:elevation="1.5dp"
+                                android:elevation="0dp"
                                 android:focusable="true"
                                 android:orientation="vertical"
-                                android:padding="16dp">
+                                android:padding="14dp">
 
                                 <RelativeLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
 
                                     <FrameLayout
-                                        android:layout_width="42dp"
-                                        android:layout_height="42dp"
+                                        android:layout_width="38dp"
+                                        android:layout_height="38dp"
                                         android:layout_alignParentStart="true"
-                                        android:background="@drawable/bg_smart_white_circle"
-                                        android:elevation="1dp">
+                                        android:background="@drawable/bg_icon_badge_rose">
 
                                         <ImageView
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="19dp"
+                                            android:layout_height="19dp"
                                             android:layout_gravity="center"
                                             android:src="@drawable/ic_scene_leave"
                                             app:tint="#DC2626" />
                                     </FrameLayout>
 
                                     <FrameLayout
-                                        android:layout_width="26dp"
-                                        android:layout_height="26dp"
+                                        android:layout_width="28dp"
+                                        android:layout_height="28dp"
                                         android:layout_alignParentEnd="true"
-                                        android:layout_centerVertical="true">
+                                        android:layout_centerVertical="true"
+                                        android:background="@drawable/bg_scene_run_pill">
 
                                         <ImageView
                                             android:id="@+id/ivSceneLeaveArrow"
-                                            android:layout_width="17dp"
-                                            android:layout_height="17dp"
+                                            android:layout_width="11dp"
+                                            android:layout_height="11dp"
                                             android:layout_gravity="center"
-                                            android:rotation="180"
-                                            android:src="@drawable/ic_chevron_left"
-                                            app:tint="#A8B0BE" />
+                                            android:layout_marginStart="1dp"
+                                            android:src="@drawable/ic_scene_play"
+                                            app:tint="#6E6E73" />
 
                                         <ProgressBar
                                             android:id="@+id/pbSceneLeave"
                                             style="?android:attr/progressBarStyleSmall"
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="16dp"
+                                            android:layout_height="16dp"
                                             android:layout_gravity="center"
                                             android:indeterminateTint="#DC2626"
                                             android:visibility="gone" />
@@ -1451,74 +1481,78 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/plus_jakarta_sans_bold"
-                                    android:letterSpacing="-0.02"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_display_semibold"
+                                    android:letterSpacing="-0.025"
+                                    android:maxLines="1"
                                     android:text="Tinggalkan Rumah"
-                                    android:textColor="@color/harmony_ink"
+                                    android:textColor="#1D1D1F"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/plus_jakarta_sans_medium"
-                                    android:text="Matikan semua • 3 tugas"
-                                    android:textColor="@color/harmony_ink_secondary"
-                                    android:textSize="11.5sp" />
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_text_regular"
+                                    android:maxLines="1"
+                                    android:text="Matikan semua • 3 aksi"
+                                    android:textColor="#86868B"
+                                    android:textSize="12sp" />
                             </LinearLayout>
 
                             <LinearLayout
                                 android:id="@+id/btnRunSceneEnergy"
                                 android:layout_width="0dp"
-                                android:layout_height="152dp"
-                                android:layout_marginStart="12dp"
+                                android:layout_height="118dp"
+                                android:layout_marginStart="10dp"
                                 android:layout_weight="1"
-                                android:background="@drawable/bg_smart_grad_cyan"
+                                android:background="@drawable/bg_apple_scene_tile"
                                 android:clickable="true"
-                                android:elevation="1.5dp"
+                                android:elevation="0dp"
                                 android:focusable="true"
                                 android:orientation="vertical"
-                                android:padding="16dp">
+                                android:padding="14dp">
 
                                 <RelativeLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content">
 
                                     <FrameLayout
-                                        android:layout_width="42dp"
-                                        android:layout_height="42dp"
+                                        android:layout_width="38dp"
+                                        android:layout_height="38dp"
                                         android:layout_alignParentStart="true"
-                                        android:background="@drawable/bg_smart_white_circle"
-                                        android:elevation="1dp">
+                                        android:background="@drawable/bg_icon_badge_sky">
 
                                         <ImageView
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="19dp"
+                                            android:layout_height="19dp"
                                             android:layout_gravity="center"
                                             android:src="@drawable/ic_scene_energy"
                                             app:tint="#0284C7" />
                                     </FrameLayout>
 
                                     <FrameLayout
-                                        android:layout_width="26dp"
-                                        android:layout_height="26dp"
+                                        android:layout_width="28dp"
+                                        android:layout_height="28dp"
                                         android:layout_alignParentEnd="true"
-                                        android:layout_centerVertical="true">
+                                        android:layout_centerVertical="true"
+                                        android:background="@drawable/bg_scene_run_pill">
 
                                         <ImageView
                                             android:id="@+id/ivSceneEnergyArrow"
-                                            android:layout_width="17dp"
-                                            android:layout_height="17dp"
+                                            android:layout_width="11dp"
+                                            android:layout_height="11dp"
                                             android:layout_gravity="center"
-                                            android:rotation="180"
-                                            android:src="@drawable/ic_chevron_left"
-                                            app:tint="#A8B0BE" />
+                                            android:layout_marginStart="1dp"
+                                            android:src="@drawable/ic_scene_play"
+                                            app:tint="#6E6E73" />
 
                                         <ProgressBar
                                             android:id="@+id/pbSceneEnergy"
                                             style="?android:attr/progressBarStyleSmall"
-                                            android:layout_width="20dp"
-                                            android:layout_height="20dp"
+                                            android:layout_width="16dp"
+                                            android:layout_height="16dp"
                                             android:layout_gravity="center"
                                             android:indeterminateTint="#0284C7"
                                             android:visibility="gone" />
@@ -1533,36 +1567,114 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:fontFamily="@font/plus_jakarta_sans_bold"
-                                    android:letterSpacing="-0.02"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_display_semibold"
+                                    android:letterSpacing="-0.025"
+                                    android:maxLines="1"
                                     android:text="Hemat Energi"
-                                    android:textColor="@color/harmony_ink"
+                                    android:textColor="#1D1D1F"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="2dp"
-                                    android:fontFamily="@font/plus_jakarta_sans_medium"
-                                    android:text="Audit standby • 2 tugas"
-                                    android:textColor="@color/harmony_ink_secondary"
-                                    android:textSize="11.5sp" />
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/inter_text_regular"
+                                    android:maxLines="1"
+                                    android:text="Audit standby • 2 aksi"
+                                    android:textColor="#86868B"
+                                    android:textSize="12sp" />
                             </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Quiet-Luxury Cloud Automation Summary Card -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginTop="22dp"
+                            android:layout_marginBottom="10dp"
+                            android:fontFamily="@font/inter_display_semibold"
+                            android:letterSpacing="0.01"
+                            android:text="Otomasi Terjadwal"
+                            android:textColor="#6E6E73"
+                            android:textSize="13sp" />
+
+                        <LinearLayout
+                            android:id="@+id/cardSmartAutomationTeaser"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_apple_scene_tile"
+                            android:clickable="true"
+                            android:elevation="0dp"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="14dp">
+
+                            <FrameLayout
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_icon_badge_sapphire">
+
+                                <ImageView
+                                    android:layout_width="19dp"
+                                    android:layout_height="19dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_tuya_schedule"
+                                    app:tint="#0A59F7" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="13dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/inter_display_semibold"
+                                    android:letterSpacing="-0.02"
+                                    android:text="Jadwal Otomasi Cloud"
+                                    android:textColor="#1D1D1F"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    android:id="@+id/tvSmartAutomationTeaser"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/inter_text_regular"
+                                    android:text="2 jadwal berjalan otomatis di latar belakang"
+                                    android:textColor="#86868B"
+                                    android:textSize="12.5sp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:rotation="180"
+                                android:src="@drawable/ic_chevron_left"
+                                app:tint="#AEAEB2" />
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- SUB-TAB B: CLOUD AUTOMATION & SCHEDULE LIST -->
+                    <!-- SUB-TAB B: APPLE HOME CLOUD AUTOMATION & SCHEDULE LIST -->
                     <LinearLayout
                         android:id="@+id/panelSmartAutomation"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="20dp"
                         android:orientation="vertical"
                         android:visibility="gone">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
                             android:layout_marginBottom="10dp"
                             android:gravity="center_vertical"
                             android:orientation="horizontal">
@@ -1571,22 +1683,23 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:fontFamily="@font/inter_display_semibold"
+                                android:letterSpacing="0.01"
                                 android:text="Jadwal Otomasi Cloud"
-                                android:textColor="@color/harmony_ink"
-                                android:textSize="15.5sp" />
+                                android:textColor="#6E6E73"
+                                android:textSize="13sp" />
 
                             <TextView
                                 android:id="@+id/tvSmartScheduleCountBadge"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:background="@drawable/bg_lamp_cta_soft"
-                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:background="@drawable/bg_icon_badge_sapphire"
+                                android:fontFamily="@font/inter_text_medium"
                                 android:paddingHorizontal="10dp"
                                 android:paddingVertical="3dp"
                                 android:text="2 Aktif"
-                                android:textColor="@color/harmony_blue"
-                                android:textSize="11.5sp" />
+                                android:textColor="#0A59F7"
+                                android:textSize="12sp" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -1599,7 +1712,7 @@
                             android:id="@+id/layoutSmartScheduleEmpty"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_smart_card_white_22"
+                            android:background="@drawable/bg_apple_scene_tile"
                             android:gravity="center"
                             android:orientation="vertical"
                             android:padding="28dp"
@@ -1608,59 +1721,46 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/plus_jakarta_sans_bold"
+                                android:fontFamily="@font/inter_display_semibold"
                                 android:text="Belum Ada Jadwal Otomatis"
-                                android:textColor="@color/harmony_ink"
-                                android:textSize="15sp" />
+                                android:textColor="#1D1D1F"
+                                android:textSize="15.5sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:fontFamily="@font/plus_jakarta_sans_regular"
+                                android:layout_marginTop="5dp"
+                                android:fontFamily="@font/inter_text_regular"
                                 android:gravity="center"
-                                android:text="Ketuk tombol + di kanan bawah untuk membuat jadwal nyala/mati perangkat otomatis"
-                                android:textColor="@color/harmony_ink_secondary"
-                                android:textSize="12.5sp" />
+                                android:text="Ketuk tombol + di kanan atas untuk membuat jadwal nyala/mati perangkat otomatis."
+                                android:textColor="#6E6E73"
+                                android:textSize="13sp" />
                         </LinearLayout>
 
                         <TextView
                             android:id="@+id/btnSmartAddScheduleInline"
                             android:layout_width="match_parent"
-                            android:layout_height="50dp"
+                            android:layout_height="52dp"
                             android:layout_marginTop="6dp"
-                            android:background="@drawable/bg_lamp_cta_soft"
+                            android:background="@drawable/btn_thinktech_secondary"
                             android:clickable="true"
                             android:focusable="true"
-                            android:fontFamily="@font/plus_jakarta_sans_bold"
+                            android:fontFamily="@font/inter_display_semibold"
                             android:gravity="center"
-                            android:text="+ Tambah Jadwal Waktu Baru"
-                            android:textColor="@color/harmony_blue"
-                            android:textSize="13.5sp" />
+                            android:letterSpacing="-0.01"
+                            android:text="Tambah Jadwal Baru"
+                            android:textColor="#0A59F7"
+                            android:textSize="15sp" />
                     </LinearLayout>
                 </LinearLayout>
             </ScrollView>
 
-            <!-- Floating Sculpted Obsidian (+) Create Schedule Action Button -->
+            <!-- Hidden legacy FAB placeholder (single Apple header '+' avoids duplicate CTAs) -->
             <FrameLayout
                 android:id="@+id/btnSmartFabAdd"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:layout_gravity="bottom|end"
-                android:layout_marginEnd="20dp"
-                android:layout_marginBottom="20dp"
-                android:background="@drawable/bg_smart_fab_blue"
-                android:clickable="true"
-                android:contentDescription="Buat Jadwal Otomasi"
-                android:elevation="6dp"
-                android:focusable="true">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_smart_plus" />
-            </FrameLayout>
+                android:layout_width="1dp"
+                android:layout_height="1dp"
+                android:visibility="gone" />
         </FrameLayout>
 
         <!-- ================= TAB 3: EXPLORE (HUAWEI HARMONY ECOSYSTEM) ================= -->
