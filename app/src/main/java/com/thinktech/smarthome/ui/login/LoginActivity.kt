@@ -89,6 +89,7 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        playWelcomeEntranceAnimation()
 
         // Handle hardware / gesture Back
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -857,10 +858,44 @@ class LoginActivity : AppCompatActivity() {
         dialog.show()
     }
 
+    private fun playWelcomeEntranceAnimation() {
+        val density = resources.displayMetrics.density
+        val ease = android.view.animation.PathInterpolator(0.22f, 1f, 0.36f, 1f)
+
+        binding.centerHeroContainer.apply {
+            alpha = 0f
+            scaleX = 0.94f
+            scaleY = 0.94f
+            translationY = 14f * density
+            animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .translationY(0f)
+                .setDuration(520L)
+                .setInterpolator(ease)
+                .start()
+        }
+
+        binding.bottomActionsContainer.apply {
+            alpha = 0f
+            translationY = 24f * density
+            animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(110L)
+                .setDuration(540L)
+                .setInterpolator(ease)
+                .start()
+        }
+    }
+
     private fun navigateToHome() {
         val intent = Intent(this, MainActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
+        @Suppress("DEPRECATION")
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         finish()
     }
 }

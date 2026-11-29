@@ -28,11 +28,13 @@ class SplashActivity : AppCompatActivity() {
     private lateinit var splashLogoView: ThinkTechSplashLogoView
     private lateinit var tvWordThink: TextView
     private lateinit var tvWordTech: TextView
+    private lateinit var tvSplashTagline: TextView
     private var splashAnimator: ValueAnimator? = null
 
     private val authRepository = TuyaAuthRepository()
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val wordInterpolator = PathInterpolator(0.22f, 1f, 0.36f, 1f)
+    private val appleDecel = PathInterpolator(0.22f, 1f, 0.36f, 1f)
+    private val appleExitCurve = PathInterpolator(0.4f, 0f, 0.2f, 1f)
 
     private var isNavigating = false
     private var isAnimationFinished = false
@@ -59,36 +61,35 @@ class SplashActivity : AppCompatActivity() {
         splashLogoView = findViewById(R.id.splashLogoView)
         tvWordThink = findViewById(R.id.tvWordThink)
         tvWordTech = findViewById(R.id.tvWordTech)
+        tvSplashTagline = findViewById(R.id.tvSplashTagline)
 
-        // Set initial masked state before first frame draws
-        splashStage.alpha = 0f
-        val initialSlidePx = 64f * resources.displayMetrics.density
-        tvWordThink.translationY = initialSlidePx
-        tvWordTech.translationY = initialSlidePx
+        // Prepare initial Apple optical mask state before frame 0
+        val density = resources.displayMetrics.density
+        tvWordThink.alpha = 0f
+        tvWordTech.alpha = 0f
+        tvWordThink.translationY = 46f * density
+        tvWordTech.translationY = 46f * density
+        tvSplashTagline.alpha = 0f
+        tvSplashTagline.translationY = 12f * density
 
         startSplashAnimation()
-
-        // Check login state and perform silent auto-login in parallel
         initiateAutoLogin()
 
-        // Safety fallback timer (4000ms) in case network takes too long
+        // Safety fallback timer (4200ms) in case network auth stalls
         mainHandler.postDelayed({
             Log.d("SplashActivity", "Safety timer triggered navigation")
             isAnimationFinished = true
             isAutoLoginComplete = true
             checkAndNavigate()
-        }, 4000)
+        }, 4200)
     }
 
     private fun startSplashAnimation() {
-        // Start immediately at pct=8 (skipping idle dead air after Android window splash)
-        // through pct=82 (full logo draw + wordmark reveal + 2 crisp wireless pulses) in 2600ms.
-        splashAnimator = ValueAnimator.ofFloat(8f, 82f).apply {
-            duration = 2600L
+        splashAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 2650L
             interpolator = LinearInterpolator()
             addUpdateListener { anim ->
-                val pct = anim.animatedValue as Float
-                applyFrame(pct)
+                applyFrame(anim.animatedValue as Float)
             }
             addListener(object : AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: Animator) {
@@ -100,31 +101,36 @@ class SplashActivity : AppCompatActivity() {
         }
     }
 
-    private fun applyFrame(pct: Float) {
-        // Quick crisp stage fade-in (8% -> 11%)
-        splashStage.alpha = when {
-            pct <= 8f -> 0f
-            pct < 11f -> wordInterpolator.getInterpolation((pct - 8f) / 3f)
-            else -> 1f
-        }
+    private fun applyFrame(p: Float) {
+        val density = resources.displayMetrics.density
 
-        // Vector house + T cutout + cyan wireless signal arcs
-        splashLogoView.timelinePercent = pct
+        // 1. Hardware-accelerated optical emblem (wireframe trace -> ceramic spring -> sheen -> sonar)
+        splashLogoView.progress = p
 
-        // Wordmark reveal inside clipped mask (w1: 42%->50%, w2: 45%->53%)
-        val wordHeight = (tvWordThink.height.takeIf { it > 0 }?.toFloat()
-            ?: (52f * resources.displayMetrics.density)) * 1.12f
+        // 2. Apple keynote kinetic typography: smooth spring rise + optical kerning compression
+        val w1 = evalSegment(p, 0.42f, 0.62f)
+        val w2 = evalSegment(p, 0.45f, 0.65f)
+        val slidePx = 44f * density
 
-        val w1 = evalSegment(pct, 42f, 50f)
-        val w2 = evalSegment(pct, 45f, 53f)
-        tvWordThink.translationY = wordHeight * (1f - w1)
-        tvWordTech.translationY = wordHeight * (1f - w2)
+        tvWordThink.alpha = evalSegment(p, 0.42f, 0.54f)
+        tvWordThink.translationY = slidePx * (1f - w1)
+        tvWordThink.letterSpacing = 0.055f + (-0.045f - 0.055f) * w1
+
+        tvWordTech.alpha = evalSegment(p, 0.45f, 0.57f)
+        tvWordTech.translationY = slidePx * (1f - w2)
+        tvWordTech.letterSpacing = 0.055f + (-0.045f - 0.055f) * w2
+
+        // 3. Whisper-quiet tagline arrival with airy tracking settlement
+        val tagProg = evalSegment(p, 0.58f, 0.78f)
+        tvSplashTagline.alpha = tagProg
+        tvSplashTagline.translationY = (12f * density) * (1f - tagProg)
+        tvSplashTagline.letterSpacing = 0.19f + (0.06f - 0.19f) * tagProg
     }
 
-    private fun evalSegment(pct: Float, start: Float, end: Float): Float {
-        if (pct <= start) return 0f
-        if (pct >= end) return 1f
-        return wordInterpolator.getInterpolation((pct - start) / (end - start))
+    private fun evalSegment(p: Float, start: Float, end: Float): Float {
+        if (p <= start) return 0f
+        if (p >= end) return 1f
+        return appleDecel.getInterpolation((p - start) / (end - start))
     }
 
     private fun initiateAutoLogin() {
@@ -173,11 +179,22 @@ class SplashActivity : AppCompatActivity() {
         }
 
         Log.d("SplashActivity", "Navigating to: ${destinationClass.simpleName} (isLoggedIn: ${authRepository.isUserLoggedIn()})")
-        val intent = Intent(this, destinationClass)
-        startActivity(intent)
-        @Suppress("DEPRECATION")
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
-        finish()
+
+        // Apple spatial push-through dissolve (1.0 -> 1.055 subtle zoom + silky fade)
+        splashStage.animate()
+            .scaleX(1.055f)
+            .scaleY(1.055f)
+            .alpha(0f)
+            .setDuration(260L)
+            .setInterpolator(appleExitCurve)
+            .withEndAction {
+                if (isFinishing || isDestroyed) return@withEndAction
+                startActivity(Intent(this, destinationClass))
+                @Suppress("DEPRECATION")
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+                finish()
+            }
+            .start()
     }
 
     override fun onDestroy() {
