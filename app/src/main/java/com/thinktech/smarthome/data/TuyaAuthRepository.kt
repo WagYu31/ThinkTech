@@ -31,6 +31,28 @@ class TuyaAuthRepository {
 
         var loggedInUser: User? = null
 
+        fun isNetworkOrDnsError(code: String?, error: String?): Boolean {
+            val c = code.orEmpty().lowercase()
+            val e = error.orEmpty().lowercase()
+            return c in setOf("50500", "50504", "network_error", "timeout", "101001") ||
+                e.contains("err_name_not_resolved") ||
+                e.contains("unable to resolve host") ||
+                e.contains("no address associated") ||
+                e.contains("unexpected end of stream") ||
+                e.contains("timed out") ||
+                e.contains("timeout") ||
+                e.contains("failed to connect") ||
+                e.contains("network is unreachable")
+        }
+
+        fun formatFriendlyError(code: String, error: String): String {
+            return if (isNetworkOrDnsError(code, error)) {
+                "Unable to reach ThinkTech Cloud. Check your internet or DNS connection and try again."
+            } else {
+                error
+            }
+        }
+
         fun toTuyaUid(account: String): String {
             return account.trim().lowercase()
                 .replace("@", "_at_")
@@ -217,7 +239,11 @@ class TuyaAuthRepository {
                     }
 
                     override fun onError(code: String, error: String) {
-                        // If UID login fails, fallback to traditional Tuya email login
+                        if (isNetworkOrDnsError(code, error)) {
+                            onError(code, formatFriendlyError(code, error))
+                            return
+                        }
+                        // If UID login fails with auth/account error, fallback to traditional Tuya email login
                         ThingHomeSdk.getUserInstance().loginWithEmail(
                             cleanCountryCode,
                             email,
@@ -230,7 +256,13 @@ class TuyaAuthRepository {
                                 }
 
                                 override fun onError(errCode: String, errMsg: String) {
-                                    onError(code, error)
+                                    val finalCode = if (isNetworkOrDnsError(errCode, errMsg)) errCode else code
+                                    val finalMsg = if (isNetworkOrDnsError(errCode, errMsg)) {
+                                        formatFriendlyError(errCode, errMsg)
+                                    } else {
+                                        error
+                                    }
+                                    onError(finalCode, finalMsg)
                                 }
                             }
                         )
@@ -283,6 +315,10 @@ class TuyaAuthRepository {
                     }
 
                     override fun onError(code: String, error: String) {
+                        if (isNetworkOrDnsError(code, error)) {
+                            onError(code, formatFriendlyError(code, error))
+                            return
+                        }
                         ThingHomeSdk.getUserInstance().loginWithPhonePassword(
                             cleanCountryCode,
                             cleanPhone,
@@ -295,7 +331,13 @@ class TuyaAuthRepository {
                                 }
 
                                 override fun onError(errCode: String, errMsg: String) {
-                                    onError(code, error)
+                                    val finalCode = if (isNetworkOrDnsError(errCode, errMsg)) errCode else code
+                                    val finalMsg = if (isNetworkOrDnsError(errCode, errMsg)) {
+                                        formatFriendlyError(errCode, errMsg)
+                                    } else {
+                                        error
+                                    }
+                                    onError(finalCode, finalMsg)
                                 }
                             }
                         )
@@ -359,7 +401,7 @@ class TuyaAuthRepository {
                     }
 
                     override fun onError(code: String, error: String) {
-                        onError(code, error)
+                        onError(code, formatFriendlyError(code, error))
                     }
                 }
             )

@@ -84,6 +84,11 @@ class LoginActivity : AppCompatActivity() {
 
     private var isLoginPasswordVisible = false
     private var isRegisterPasswordVisible = false
+    private val authTimeoutHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var loginTimeoutRunnable: Runnable? = null
+    private var registerTimeoutRunnable: Runnable? = null
+    private var activeLoginRequestId = 0
+    private var activeRegisterRequestId = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -226,6 +231,17 @@ class LoginActivity : AppCompatActivity() {
             }
 
             setLoginLoading(true)
+            val requestId = ++activeLoginRequestId
+            cancelLoginTimeout()
+            val timeoutTask = Runnable {
+                if (requestId == activeLoginRequestId && !isFinishing && !isDestroyed) {
+                    activeLoginRequestId++
+                    setLoginLoading(false)
+                    showLoginError("Connection timed out. Please check your Wi-Fi or DNS connection and try again.")
+                }
+            }
+            loginTimeoutRunnable = timeoutTask
+            authTimeoutHandler.postDelayed(timeoutTask, 18_000L)
 
             if (account.contains("@")) {
                 authRepo.loginWithEmail(
@@ -233,11 +249,19 @@ class LoginActivity : AppCompatActivity() {
                     email = account,
                     password = password,
                     onSuccess = { user ->
-                        onLoginSuccess(account, password, user.nickName ?: user.username)
+                        runOnUiThread {
+                            if (requestId != activeLoginRequestId) return@runOnUiThread
+                            cancelLoginTimeout()
+                            onLoginSuccess(account, password, user.nickName ?: user.username)
+                        }
                     },
                     onError = { code, error ->
-                        setLoginLoading(false)
-                        showLoginError("Sign in failed ($code): $error")
+                        runOnUiThread {
+                            if (requestId != activeLoginRequestId) return@runOnUiThread
+                            cancelLoginTimeout()
+                            setLoginLoading(false)
+                            showLoginError(if (TuyaAuthRepository.isNetworkOrDnsError(code, error)) error else "Sign in failed ($code): $error")
+                        }
                     }
                 )
             } else {
@@ -246,11 +270,19 @@ class LoginActivity : AppCompatActivity() {
                     phone = account,
                     password = password,
                     onSuccess = { user ->
-                        onLoginSuccess(account, password, user.nickName ?: user.username)
+                        runOnUiThread {
+                            if (requestId != activeLoginRequestId) return@runOnUiThread
+                            cancelLoginTimeout()
+                            onLoginSuccess(account, password, user.nickName ?: user.username)
+                        }
                     },
                     onError = { code, error ->
-                        setLoginLoading(false)
-                        showLoginError("Sign in failed ($code): $error")
+                        runOnUiThread {
+                            if (requestId != activeLoginRequestId) return@runOnUiThread
+                            cancelLoginTimeout()
+                            setLoginLoading(false)
+                            showLoginError(if (TuyaAuthRepository.isNetworkOrDnsError(code, error)) error else "Sign in failed ($code): $error")
+                        }
                     }
                 )
             }
@@ -511,6 +543,17 @@ class LoginActivity : AppCompatActivity() {
             }
 
             setRegisterLoading(true)
+            val requestId = ++activeRegisterRequestId
+            cancelRegisterTimeout()
+            val timeoutTask = Runnable {
+                if (requestId == activeRegisterRequestId && !isFinishing && !isDestroyed) {
+                    activeRegisterRequestId++
+                    setRegisterLoading(false)
+                    showRegisterError("Connection timed out. Please check your Wi-Fi or DNS connection and try again.")
+                }
+            }
+            registerTimeoutRunnable = timeoutTask
+            authTimeoutHandler.postDelayed(timeoutTask, 18_000L)
 
             authRepo.registerWithEmail(
                 countryCode = selectedCountryCode,
@@ -519,39 +562,47 @@ class LoginActivity : AppCompatActivity() {
                 name = name,
                 phone = phoneDigits,
                 onSuccess = { user ->
-                    setRegisterLoading(false)
+                    runOnUiThread {
+                        if (requestId != activeRegisterRequestId) return@runOnUiThread
+                        cancelRegisterTimeout()
+                        setRegisterLoading(false)
 
-                    // Trigger Android Autofill Framework to prompt Google Password Manager
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        try {
-                            getSystemService(AutofillManager::class.java)?.commit()
-                        } catch (e: Throwable) {
-                            // Safe fallback
+                        // Trigger Android Autofill Framework to prompt Google Password Manager
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            try {
+                                getSystemService(AutofillManager::class.java)?.commit()
+                            } catch (e: Throwable) {
+                                // Safe fallback
+                            }
                         }
-                    }
 
-                    // Save to Remember Me if enabled
-                    val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                    if (binding.cbRememberMe.isChecked) {
-                        prefs.edit()
-                            .putBoolean(KEY_REMEMBER_ME, true)
-                            .putString(KEY_SAVED_ACCOUNT, email)
-                            .putString(KEY_SAVED_PASSWORD, password)
-                            .apply()
-                    }
-
-                    AlertDialog.Builder(this)
-                        .setTitle("Account Created Successfully")
-                        .setMessage("Welcome, ${user.nickName ?: name}! Your account has been registered to the ThinkTech Smart Home ecosystem.")
-                        .setPositiveButton("Continue") { _, _ ->
-                            navigateToHome()
+                        // Save to Remember Me if enabled
+                        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                        if (binding.cbRememberMe.isChecked) {
+                            prefs.edit()
+                                .putBoolean(KEY_REMEMBER_ME, true)
+                                .putString(KEY_SAVED_ACCOUNT, email)
+                                .putString(KEY_SAVED_PASSWORD, password)
+                                .apply()
                         }
-                        .setCancelable(false)
-                        .show()
+
+                        AlertDialog.Builder(this)
+                            .setTitle("Account Created Successfully")
+                            .setMessage("Welcome, ${user.nickName ?: name}! Your account has been registered to the ThinkTech Smart Home ecosystem.")
+                            .setPositiveButton("Continue") { _, _ ->
+                                navigateToHome()
+                            }
+                            .setCancelable(false)
+                            .show()
+                    }
                 },
                 onError = { code, error ->
-                    setRegisterLoading(false)
-                    showRegisterError("Registration failed ($code): $error")
+                    runOnUiThread {
+                        if (requestId != activeRegisterRequestId) return@runOnUiThread
+                        cancelRegisterTimeout()
+                        setRegisterLoading(false)
+                        showRegisterError(if (TuyaAuthRepository.isNetworkOrDnsError(code, error)) error else "Registration failed ($code): $error")
+                    }
                 }
             )
         }
@@ -913,6 +964,22 @@ class LoginActivity : AppCompatActivity() {
                 .setInterpolator(quintOut)
                 .start()
         }
+    }
+
+    private fun cancelLoginTimeout() {
+        loginTimeoutRunnable?.let { authTimeoutHandler.removeCallbacks(it) }
+        loginTimeoutRunnable = null
+    }
+
+    private fun cancelRegisterTimeout() {
+        registerTimeoutRunnable?.let { authTimeoutHandler.removeCallbacks(it) }
+        registerTimeoutRunnable = null
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        cancelLoginTimeout()
+        cancelRegisterTimeout()
     }
 
     private fun navigateToHome() {
