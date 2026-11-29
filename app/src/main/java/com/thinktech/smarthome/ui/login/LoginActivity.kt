@@ -87,6 +87,18 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // True edge-to-edge Apple immersion so architectural daylight bleeds behind status bar
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.parseColor("#F5F6F8")
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = (
+            View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+            View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or
+            View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        )
+
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
         playWelcomeEntranceAnimation()
@@ -860,32 +872,45 @@ class LoginActivity : AppCompatActivity() {
 
     private fun playWelcomeEntranceAnimation() {
         val density = resources.displayMetrics.density
-        val ease = android.view.animation.PathInterpolator(0.22f, 1f, 0.36f, 1f)
+        val quintOut = android.view.animation.PathInterpolator(0.16f, 1f, 0.3f, 1f)
 
-        binding.centerHeroContainer.apply {
+        // Subtle architectural Ken-Burns depth settle on the daylight photography hero
+        binding.ivWelcomeHeroArt.apply {
             alpha = 0f
-            scaleX = 0.94f
-            scaleY = 0.94f
-            translationY = 14f * density
+            scaleX = 1.06f
+            scaleY = 1.06f
             animate()
                 .alpha(1f)
                 .scaleX(1f)
                 .scaleY(1f)
-                .translationY(0f)
-                .setDuration(520L)
-                .setInterpolator(ease)
+                .setDuration(720L)
+                .setInterpolator(quintOut)
                 .start()
         }
 
-        binding.bottomActionsContainer.apply {
+        // Apple editorial typography cascade
+        binding.centerHeroContainer.apply {
             alpha = 0f
-            translationY = 24f * density
+            translationY = 16f * density
             animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setStartDelay(110L)
-                .setDuration(540L)
-                .setInterpolator(ease)
+                .setStartDelay(90L)
+                .setDuration(560L)
+                .setInterpolator(quintOut)
+                .start()
+        }
+
+        // Precision action dock arrival
+        binding.bottomActionsContainer.apply {
+            alpha = 0f
+            translationY = 22f * density
+            animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(170L)
+                .setDuration(560L)
+                .setInterpolator(quintOut)
                 .start()
         }
     }

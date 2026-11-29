@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_thinktech_login_backdrop">
 
-    <!-- ================= 1. WELCOME LANDING SCREEN ================= -->
+    <!-- ================= 1. APPLE × HUAWEI ARCHITECTURAL WELCOME SCREEN ================= -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutWelcome"
         android:layout_width="match_parent"
@@ -13,166 +13,212 @@
         android:background="@drawable/bg_thinktech_login_backdrop"
         android:visibility="visible">
 
-        <!-- Center Branded Hero Container (Clean, Minimalist & Focused) -->
+        <!-- Architectural Horizon Guideline (Top 51% Full-Bleed Daylight Hero) -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/heroHorizonGuide"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.51" />
+
+        <!-- Full-Bleed Japandi / Apple Park Architectural Daylight Photography -->
+        <ImageView
+            android:id="@+id/ivWelcomeHeroArt"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="ThinkTech Smart Home Living Space"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_welcome_architecture"
+            app:layout_constraintBottom_toBottomOf="@id/heroHorizonGuide"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Top Status Bar Soft Daylight Veil -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="96dp"
+            android:background="@drawable/bg_welcome_top_scrim"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Seamless Silk Porcelain Dissolve into Canvas -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            android:background="@drawable/bg_welcome_bottom_scrim"
+            app:layout_constraintBottom_toBottomOf="@id/heroHorizonGuide"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Apple Two-Tone Editorial Hero Typography (Anchored Across the Mist Horizon) -->
         <LinearLayout
             android:id="@+id/centerHeroContainer"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
+            android:layout_marginTop="-48dp"
             android:orientation="vertical"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
             app:layout_constraintBottom_toTopOf="@+id/bottomActionsContainer"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.45">
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/heroHorizonGuide"
+            app:layout_constraintVertical_bias="0.08">
 
-            <!-- Official ThinkTech Ceramic Squircle Emblem -->
-            <FrameLayout
-                android:layout_width="104dp"
-                android:layout_height="104dp"
-                android:layout_gravity="center"
-                android:background="@drawable/bg_login_logo_squircle"
-                android:elevation="4dp">
-
-                <ImageView
-                    android:id="@+id/ivTuyaLogo"
-                    android:layout_width="64dp"
-                    android:layout_height="58dp"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="3dp"
-                    android:layout_marginBottom="1dp"
-                    android:contentDescription="ThinkTech"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_thinktech_brand_logo" />
-            </FrameLayout>
-
-            <!-- Official ThinkTech Optical Wordmark (InterDisplay Medium + Bold matching Splash) -->
+            <!-- Precision Compact ThinkTech Ceramic Emblem + Optical Brand Lockup -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:gravity="bottom"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_display_medium"
-                    android:includeFontPadding="false"
-                    android:letterSpacing="-0.032"
-                    android:text="Think"
-                    android:textColor="#1D1D1F"
-                    android:textSize="36sp" />
+                <FrameLayout
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_login_logo_squircle"
+                    android:elevation="0dp">
 
-                <TextView
+                    <ImageView
+                        android:id="@+id/ivTuyaLogo"
+                        android:layout_width="29dp"
+                        android:layout_height="26dp"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="1.5dp"
+                        android:contentDescription="ThinkTech"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_thinktech_brand_logo" />
+                </FrameLayout>
+
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="-1dp"
-                    android:fontFamily="@font/inter_display_bold"
-                    android:includeFontPadding="false"
-                    android:letterSpacing="-0.032"
-                    android:text="Tech"
-                    android:textColor="@color/harmony_blue"
-                    android:textSize="36sp" />
+                    android:layout_marginStart="12dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/inter_display_medium"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.03"
+                        android:text="Think"
+                        android:textColor="#1D1D1F"
+                        android:textSize="21sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="-0.5dp"
+                        android:fontFamily="@font/inter_display_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.03"
+                        android:text="Tech"
+                        android:textColor="#0A59F7"
+                        android:textSize="21sp" />
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- Subtitle (Inter Optical Text matching Apple SF Pro Text) -->
+            <!-- Apple Two-Tone Keynote Editorial Headline -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="9dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/inter_display_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.035"
+                android:text="Intelligent living,"
+                android:textColor="#1D1D1F"
+                android:textSize="33sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/inter_display_semibold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.035"
+                android:text="effortlessly unified."
+                android:textColor="#86868B"
+                android:textSize="33sp" />
+
+            <!-- Quiet-Luxury Editorial Description -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
                 android:fontFamily="@font/inter_text_regular"
-                android:letterSpacing="0.01"
-                android:text="Intelligent Living, Effortlessly Unified."
+                android:letterSpacing="-0.005"
+                android:lineSpacingExtra="4dp"
+                android:text="Lighting, climate, and automated scenes orchestrated quietly across every room."
                 android:textColor="#6E6E73"
-                android:textSize="14sp" />
+                android:textSize="15sp" />
 
         </LinearLayout>
 
-        <!-- Bottom Action Buttons Container (Apple / Huawei Quiet-Luxury Pill CTAs) -->
+        <!-- Apple iOS 18 Precision Action Dock -->
         <LinearLayout
             android:id="@+id/bottomActionsContainer"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"
-            android:layout_marginBottom="32dp"
+            android:layout_marginBottom="34dp"
             android:orientation="vertical"
-            app:layout_constraintBottom_toBottomOf="parent">
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
-            <!-- Primary CTA: Sign In -->
+            <!-- Primary CTA: Sign In (iOS 18 Continuous-Curve Filled Button) -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnWelcomeLogin"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:background="@drawable/btn_thinktech_primary"
-                android:drawableEnd="@drawable/ic_arrow_right_c"
-                android:drawablePadding="10dp"
-                android:elevation="2dp"
-                android:fontFamily="@font/plus_jakarta_sans_bold"
-                android:paddingStart="24dp"
-                android:paddingEnd="20dp"
+                android:elevation="0dp"
+                android:fontFamily="@font/inter_display_semibold"
+                android:letterSpacing="-0.01"
                 android:stateListAnimator="@null"
-                android:text="Sign In with Existing Account"
+                android:text="Sign In"
                 android:textAllCaps="false"
-                android:textColor="@color/text_white"
-                android:textSize="15sp" />
+                android:textColor="#FFFFFF"
+                android:textSize="16sp" />
 
-            <!-- Secondary CTA: Create Account -->
+            <!-- Secondary CTA: Create Account (iOS 18 Tinted Porcelain Button) -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnWelcomeRegister"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="11dp"
                 android:background="@drawable/btn_thinktech_secondary"
                 android:elevation="0dp"
-                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:fontFamily="@font/inter_display_semibold"
+                android:letterSpacing="-0.01"
                 android:stateListAnimator="@null"
                 android:text="Create Account"
                 android:textAllCaps="false"
-                android:textColor="@color/harmony_ink"
-                android:textSize="15sp" />
+                android:textColor="#1D1D1F"
+                android:textSize="16sp" />
 
-            <!-- Tertiary CTA: Explore as Guest -->
+            <!-- Tertiary Action: Clean Borderless Apple Link -->
             <TextView
                 android:id="@+id/tvTryAsGuest"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_pill_guest_btn"
-                android:paddingStart="20dp"
-                android:paddingTop="9dp"
-                android:paddingEnd="20dp"
-                android:paddingBottom="9dp"
-                android:text="Explore as Guest →"
-                android:textColor="#475569"
-                android:textSize="13.5sp"
-                android:textStyle="bold" />
-
-            <!-- Security & Trust Footnote -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
                 android:layout_marginTop="14dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"
-                    android:src="@drawable/ic_lock_tiny" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:letterSpacing="0.02"
-                    android:text="256-Bit SSL Encrypted • Powered by Tuya IoT Global"
-                    android:textColor="@color/thinktech_slate_light"
-                    android:textSize="11sp" />
-            </LinearLayout>
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:fontFamily="@font/inter_text_medium"
+                android:letterSpacing="-0.005"
+                android:paddingStart="18dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="10dp"
+                android:text="Continue as Guest"
+                android:textColor="#0A59F7"
+                android:textSize="14.5sp" />
 
         </LinearLayout>
 
@@ -192,11 +238,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="24dp"
-            android:paddingTop="52dp"
+            android:paddingTop="56dp"
             android:paddingEnd="24dp"
-            android:paddingBottom="40dp">
+            android:paddingBottom="36dp">
 
-            <!-- Top Bar: Back Arrow & Quick Switch to Sign Up -->
+            <!-- Top Bar: Tactile Ceramic Back Circle & Quick Switch to Sign Up -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="44dp">
@@ -207,10 +253,10 @@
                     android:layout_height="40dp"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:background="@drawable/bg_auth_back_pill"
                     android:contentDescription="Back"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="@color/thinktech_dark" />
+                    app:tint="#1D1D1F" />
 
                 <TextView
                     android:id="@+id/tvSwitchToRegister"
@@ -218,31 +264,33 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:fontFamily="@font/inter_display_semibold"
                     android:padding="8dp"
-                    android:text="Sign Up"
-                    android:textColor="@color/thinktech_blue"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:text="Create Account"
+                    android:textColor="#0A59F7"
+                    android:textSize="14.5sp" />
             </RelativeLayout>
 
             <!-- Title & Subtitle -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:letterSpacing="-0.02"
+                android:layout_marginTop="28dp"
+                android:fontFamily="@font/inter_display_bold"
+                android:letterSpacing="-0.032"
                 android:text="Sign In"
-                android:textColor="@color/thinktech_dark"
-                android:textSize="32sp"
-                android:textStyle="bold" />
+                android:textColor="#1D1D1F"
+                android:textSize="32sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Welcome back! Please enter your account details."
-                android:textColor="@color/thinktech_slate"
-                android:textSize="14sp" />
+                android:fontFamily="@font/inter_text_regular"
+                android:text="Enter your ThinkTech account details to continue."
+                android:textColor="#6E6E73"
+                android:textSize="15sp" />
 
             <!-- Row 1: Account Input (Email / Phone) -->
             <LinearLayout
@@ -256,10 +304,10 @@
                 android:paddingEnd="16dp">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
                     android:src="@drawable/ic_input_email"
-                    app:tint="@color/thinktech_slate" />
+                    app:tint="#86868B" />
 
                 <EditText
                     android:id="@+id/etLoginAccount"
@@ -268,19 +316,20 @@
                     android:layout_marginStart="12dp"
                     android:autofillHints="username,emailAddress,phoneNumber"
                     android:background="@null"
+                    android:fontFamily="@font/inter_text_regular"
                     android:hint="Email address or phone number"
                     android:importantForAutofill="yes"
                     android:inputType="textEmailAddress"
-                    android:textColor="@color/thinktech_dark"
-                    android:textColorHint="@color/thinktech_slate_light"
+                    android:textColor="#1D1D1F"
+                    android:textColorHint="#8E95A2"
                     android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- Row 3: Password Input -->
+            <!-- Row 2: Password Input -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:background="@drawable/selector_input_box"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
@@ -288,10 +337,10 @@
                 android:paddingEnd="8dp">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
                     android:src="@drawable/ic_input_lock"
-                    app:tint="@color/thinktech_slate" />
+                    app:tint="#86868B" />
 
                 <EditText
                     android:id="@+id/etLoginPassword"
@@ -301,11 +350,12 @@
                     android:layout_weight="1"
                     android:autofillHints="password"
                     android:background="@null"
+                    android:fontFamily="@font/inter_text_regular"
                     android:hint="Password"
                     android:importantForAutofill="yes"
                     android:inputType="textPassword"
-                    android:textColor="@color/thinktech_dark"
-                    android:textColorHint="@color/thinktech_slate_light"
+                    android:textColor="#1D1D1F"
+                    android:textColorHint="#8E95A2"
                     android:textSize="15sp" />
 
                 <ImageView
@@ -315,7 +365,7 @@
                     android:contentDescription="Toggle password"
                     android:padding="10dp"
                     android:src="@drawable/ic_visibility_off"
-                    app:tint="@color/thinktech_slate" />
+                    app:tint="#86868B" />
             </LinearLayout>
 
             <!-- Options Row: Remember Me & Forgot Password -->
@@ -359,9 +409,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
+                        android:fontFamily="@font/inter_text_regular"
                         android:text="Remember me"
-                        android:textColor="@color/thinktech_slate"
-                        android:textSize="13sp" />
+                        android:textColor="#6E6E73"
+                        android:textSize="13.5sp" />
                 </LinearLayout>
 
                 <!-- Forgot Password Link -->
@@ -371,12 +422,12 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
+                    android:fontFamily="@font/inter_text_medium"
                     android:paddingVertical="4dp"
                     android:paddingStart="6dp"
                     android:text="Forgot password?"
-                    android:textColor="@color/thinktech_blue"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textColor="#0A59F7"
+                    android:textSize="13.5sp" />
             </RelativeLayout>
 
             <!-- Error Banner -->
@@ -385,6 +436,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:fontFamily="@font/inter_text_medium"
                 android:textColor="@color/status_red"
                 android:textSize="13sp"
                 android:visibility="gone" />
@@ -427,8 +479,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
+                    android:fontFamily="@font/inter_text_regular"
                     android:text="I agree to the Terms of Service and Privacy Policy"
-                    android:textColor="@color/thinktech_slate"
+                    android:textColor="#6E6E73"
                     android:textSize="13sp"
                     android:lineSpacingExtra="2dp" />
             </LinearLayout>
@@ -440,12 +493,14 @@
                 android:layout_height="54dp"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/btn_thinktech_primary"
-                android:elevation="4dp"
+                android:elevation="0dp"
+                android:fontFamily="@font/inter_display_semibold"
+                android:letterSpacing="-0.01"
+                android:stateListAnimator="@null"
                 android:text="Sign In"
                 android:textAllCaps="false"
-                android:textColor="@color/text_white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textColor="#FFFFFF"
+                android:textSize="16sp" />
 
             <!-- Progress Bar -->
             <ProgressBar
@@ -454,7 +509,7 @@
                 android:layout_height="32dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="12dp"
-                android:indeterminateTint="@color/thinktech_blue"
+                android:indeterminateTint="#0A59F7"
                 android:visibility="gone" />
 
         </LinearLayout>
@@ -474,11 +529,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="24dp"
-            android:paddingTop="52dp"
+            android:paddingTop="56dp"
             android:paddingEnd="24dp"
-            android:paddingBottom="40dp">
+            android:paddingBottom="36dp">
 
-            <!-- Top Bar: Back Arrow & Quick Switch to Sign In -->
+            <!-- Top Bar: Tactile Ceramic Back Circle & Quick Switch to Sign In -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="44dp">
@@ -489,10 +544,10 @@
                     android:layout_height="40dp"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:background="@drawable/bg_auth_back_pill"
                     android:contentDescription="Back"
                     android:src="@drawable/ic_arrow_back"
-                    app:tint="@color/thinktech_dark" />
+                    app:tint="#1D1D1F" />
 
                 <TextView
                     android:id="@+id/tvSwitchToLogin"
@@ -500,31 +555,33 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:fontFamily="@font/inter_display_semibold"
                     android:padding="8dp"
                     android:text="Sign In"
-                    android:textColor="@color/thinktech_blue"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:textColor="#0A59F7"
+                    android:textSize="14.5sp" />
             </RelativeLayout>
 
             <!-- Title & Subtitle -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:letterSpacing="-0.02"
+                android:layout_marginTop="28dp"
+                android:fontFamily="@font/inter_display_bold"
+                android:letterSpacing="-0.032"
                 android:text="Create Account"
-                android:textColor="@color/thinktech_dark"
-                android:textSize="32sp"
-                android:textStyle="bold" />
+                android:textColor="#1D1D1F"
+                android:textSize="32sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Connect and automate all your smart home devices seamlessly."
-                android:textColor="@color/thinktech_slate"
-                android:textSize="14sp" />
+                android:fontFamily="@font/inter_text_regular"
+                android:text="Connect and automate every room from one unified account."
+                android:textColor="#6E6E73"
+                android:textSize="15sp" />
 
             <!-- Row 1: Full Name -->
             <LinearLayout
@@ -538,10 +595,10 @@
                 android:paddingEnd="16dp">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
                     android:src="@drawable/ic_input_person"
-                    app:tint="@color/thinktech_slate" />
+                    app:tint="#86868B" />
 
                 <EditText
                     android:id="@+id/etRegisterName"
@@ -549,10 +606,11 @@
                     android:layout_height="match_parent"
                     android:layout_marginStart="12dp"
                     android:background="@null"
+                    android:fontFamily="@font/inter_text_regular"
                     android:hint="Full Name"
                     android:inputType="textPersonName"
-                    android:textColor="@color/thinktech_dark"
-                    android:textColorHint="@color/thinktech_slate_light"
+                    android:textColor="#1D1D1F"
+                    android:textColorHint="#8E95A2"
                     android:textSize="15sp" />
             </LinearLayout>
 
@@ -562,11 +620,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="4dp"
+                android:fontFamily="@font/inter_text_medium"
                 android:textColor="@color/status_red"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
-            <!-- Row 3: Phone Number with Country Code & Flag Picker -->
+            <!-- Row 2: Phone Number with Country Code & Flag Picker -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
@@ -603,17 +662,17 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
+                        android:fontFamily="@font/inter_text_medium"
                         android:text="+62"
-                        android:textColor="@color/thinktech_dark"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textColor="#1D1D1F"
+                        android:textSize="14sp" />
 
                     <ImageView
                         android:layout_width="14dp"
                         android:layout_height="14dp"
                         android:layout_marginStart="4dp"
                         android:src="@drawable/ic_chevron_down"
-                        app:tint="@color/thinktech_slate" />
+                        app:tint="#86868B" />
                 </LinearLayout>
 
                 <!-- Vertical Divider -->
@@ -622,7 +681,7 @@
                     android:layout_height="22dp"
                     android:layout_marginStart="10dp"
                     android:layout_marginEnd="10dp"
-                    android:background="#E2E8F0" />
+                    android:background="#E4E8F0" />
 
                 <!-- Phone Input Field -->
                 <EditText
@@ -631,11 +690,12 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@null"
+                    android:fontFamily="@font/inter_text_regular"
                     android:hint="812-3456-7890"
                     android:inputType="phone"
                     android:maxLength="18"
-                    android:textColor="@color/thinktech_dark"
-                    android:textColorHint="@color/thinktech_slate_light"
+                    android:textColor="#1D1D1F"
+                    android:textColorHint="#8E95A2"
                     android:textSize="15sp" />
             </LinearLayout>
 
@@ -646,11 +706,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/thinktech_slate"
+                android:fontFamily="@font/inter_text_regular"
+                android:textColor="#6E6E73"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
-            <!-- Row 4: Email Address -->
+            <!-- Row 3: Email Address -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
@@ -662,10 +723,10 @@
                 android:paddingEnd="16dp">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
                     android:src="@drawable/ic_input_email"
-                    app:tint="@color/thinktech_slate" />
+                    app:tint="#86868B" />
 
                 <EditText
                     android:id="@+id/etRegisterEmail"
@@ -674,11 +735,12 @@
                     android:layout_marginStart="12dp"
                     android:autofillHints="emailAddress,username"
                     android:background="@null"
+                    android:fontFamily="@font/inter_text_regular"
                     android:hint="Email address"
                     android:importantForAutofill="yes"
                     android:inputType="textEmailAddress"
-                    android:textColor="@color/thinktech_dark"
-                    android:textColorHint="@color/thinktech_slate_light"
+                    android:textColor="#1D1D1F"
+                    android:textColorHint="#8E95A2"
                     android:textSize="15sp" />
             </LinearLayout>
 
@@ -689,11 +751,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/thinktech_slate"
+                android:fontFamily="@font/inter_text_regular"
+                android:textColor="#6E6E73"
                 android:textSize="12sp"
                 android:visibility="gone" />
 
-            <!-- Row 5: Password -->
+            <!-- Row 4: Password -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
@@ -705,10 +768,10 @@
                 android:paddingEnd="8dp">
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
                     android:src="@drawable/ic_input_lock"
-                    app:tint="@color/thinktech_slate" />
+                    app:tint="#86868B" />
 
                 <EditText
                     android:id="@+id/etRegisterPassword"
@@ -718,11 +781,12 @@
                     android:layout_weight="1"
                     android:autofillHints="newPassword"
                     android:background="@null"
+                    android:fontFamily="@font/inter_text_regular"
                     android:hint="Create password"
                     android:importantForAutofill="yes"
                     android:inputType="textPassword"
-                    android:textColor="@color/thinktech_dark"
-                    android:textColorHint="@color/thinktech_slate_light"
+                    android:textColor="#1D1D1F"
+                    android:textColorHint="#8E95A2"
                     android:textSize="15sp" />
 
                 <ImageView
@@ -732,7 +796,7 @@
                     android:contentDescription="Toggle password"
                     android:padding="10dp"
                     android:src="@drawable/ic_visibility_off"
-                    app:tint="@color/thinktech_slate" />
+                    app:tint="#86868B" />
             </LinearLayout>
 
             <!-- Real-Time Password Requirements Checklist Card -->
@@ -764,8 +828,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
+                        android:fontFamily="@font/inter_text_regular"
                         android:text="At least 8 characters"
-                        android:textColor="@color/thinktech_slate"
+                        android:textColor="#6E6E73"
                         android:textSize="13sp" />
                 </LinearLayout>
 
@@ -789,8 +854,9 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
+                        android:fontFamily="@font/inter_text_regular"
                         android:text="At least 1 symbol (@, #, $, %, !, etc.)"
-                        android:textColor="@color/thinktech_slate"
+                        android:textColor="#6E6E73"
                         android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -801,6 +867,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:fontFamily="@font/inter_text_medium"
                 android:textColor="@color/status_red"
                 android:textSize="13sp"
                 android:visibility="gone" />
@@ -843,8 +910,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
+                    android:fontFamily="@font/inter_text_regular"
                     android:text="I agree to the Terms of Service and Privacy Policy"
-                    android:textColor="@color/thinktech_slate"
+                    android:textColor="#6E6E73"
                     android:textSize="13sp"
                     android:lineSpacingExtra="2dp" />
             </LinearLayout>
@@ -856,12 +924,14 @@
                 android:layout_height="54dp"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/btn_thinktech_primary"
-                android:elevation="4dp"
+                android:elevation="0dp"
+                android:fontFamily="@font/inter_display_semibold"
+                android:letterSpacing="-0.01"
+                android:stateListAnimator="@null"
                 android:text="Create Account"
                 android:textAllCaps="false"
-                android:textColor="@color/text_white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textColor="#FFFFFF"
+                android:textSize="16sp" />
 
             <!-- Progress Bar -->
             <ProgressBar
@@ -870,7 +940,7 @@
                 android:layout_height="32dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="12dp"
-                android:indeterminateTint="@color/thinktech_blue"
+                android:indeterminateTint="#0A59F7"
                 android:visibility="gone" />
 
         </LinearLayout>

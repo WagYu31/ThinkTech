@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Multi-stop silk porcelain dissolve from daylight architecture into #F5F6F8 canvas -->
+    <gradient
+        android:angle="270"
+        android:centerColor="#D8F5F6F8"
+        android:centerY="0.60"
+        android:endColor="#FFF5F6F8"
+        android:startColor="#00F5F6F8"
+        android:type="linear" />
+</shape>
