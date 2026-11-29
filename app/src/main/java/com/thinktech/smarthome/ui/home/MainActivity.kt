@@ -4,6 +4,7 @@ import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Rect
@@ -20,6 +21,7 @@ import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
@@ -365,6 +367,7 @@ class MainActivity : AppCompatActivity() {
         binding.tvProfileDeviceCount.text = total.toString()
         binding.tvProfileOnlineCount.text = onlineCount.toString()
         updateRoomTabCounts()
+        refreshExploreLiveBadges(estimatedWatts)
         AppLanguageManager.localizeActivity(this)
     }
 
@@ -1366,17 +1369,246 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupExploreListeners() {
-        binding.cardExploreProtocol.setOnClickListener {
-            ProfileDialogsHelper.showTuyaInfoDialog(
+        val securityPrefs = getSharedPreferences("thinktech_explore_prefs", Context.MODE_PRIVATE)
+
+        // Header Quick Actions: QR Scanner & Add Device
+        binding.btnExploreQrScan.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            ProfileDialogsHelper.showQrScannerDialog(this)
+        }
+        val launchPairing: (View) -> Unit = { v ->
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            openPairingScreen()
+        }
+        binding.btnExploreAddDevice.setOnClickListener(launchPairing)
+        binding.tvExploreSeeAllDevices.setOnClickListener(launchPairing)
+        binding.cardCatalogCamera.setOnClickListener(launchPairing)
+        binding.cardCatalogLamp.setOnClickListener(launchPairing)
+        binding.cardCatalogSwitch.setOnClickListener(launchPairing)
+        binding.cardCatalogLock.setOnClickListener(launchPairing)
+        binding.cardCatalogSensor.setOnClickListener(launchPairing)
+        binding.cardCatalogIrHub.setOnClickListener(launchPairing)
+
+        // 1. Value-Added Service: Cloud Storage CCTV
+        binding.cardExploreCloudStorage.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            val cameras = allDevicesList.filter { dev ->
+                TuyaDeviceClassifier.isCameraDevice(dev.devId, dev.name, dev.category, dev.productId)
+            }
+            if (cameras.isNotEmpty()) {
+                val names = cameras.joinToString("\n") { cam ->
+                    val status = if (cam.isOnline) "Online" else "Offline"
+                    "• ${cam.name} ($status)"
+                }
+                ProfileDialogsHelper.showTuyaConfirmDialog(
+                    this,
+                    title = "Cloud Storage CCTV",
+                    message = "Kamera terdeteksi (${cameras.size} unit):\n$names\n\nRekaman peristiwa P2P & enkripsi AES-256 siap digunakan.",
+                    confirmText = "Buka Kamera",
+                    confirmColor = ContextCompat.getColor(this, R.color.harmony_blue)
+                ) {
+                    val cam = cameras.first()
+                    val intent = Intent(this, CameraControlActivity::class.java).apply {
+                        putExtra("DEV_ID", cam.devId)
+                        putExtra("DEV_NAME", cam.name)
+                    }
+                    startActivity(intent)
+                }
+            } else {
+                ProfileDialogsHelper.showTuyaConfirmDialog(
+                    this,
+                    title = "Cloud Storage CCTV",
+                    message = "Belum ada kamera pintar yang terhubung. Pasang kamera Wi-Fi / PTZ ThinkTech untuk mengaktifkan pemantauan 24/7 dan rekaman cloud terenkripsi.",
+                    confirmText = "Tambah Kamera",
+                    confirmColor = ContextCompat.getColor(this, R.color.harmony_blue)
+                ) {
+                    openPairingScreen()
+                }
+            }
+        }
+
+        // 2. Value-Added Service: Home Security Guard Mode
+        binding.cardExploreSecurity.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            val modes = arrayOf("Mode Siaga (Away)", "Mode Di Rumah (Home)", "Nonaktif (Disarmed)")
+            val currentIdx = securityPrefs.getInt("security_mode_idx", 0).coerceIn(0, 2)
+            AlertDialog.Builder(this)
+                .setTitle("Keamanan Rumah")
+                .setSingleChoiceItems(modes, currentIdx) { dialog, which ->
+                    securityPrefs.edit().putInt("security_mode_idx", which).apply()
+                    refreshExploreLiveBadges()
+                    Toast.makeText(this, "Keamanan diatur ke ${modes[which]}", Toast.LENGTH_SHORT).show()
+                    dialog.dismiss()
+                }
+                .setNegativeButton("Tutup", null)
+                .show()
+        }
+
+        // 3. Value-Added Service: Live Energy Monitor
+        binding.cardExploreEnergy.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            val activeSwitches = allDevicesList.count { dev ->
+                !TuyaDeviceClassifier.isCameraDevice(dev.devId, dev.name, dev.category, dev.productId) && dev.isSwitchOn
+            }
+            val estWatts = allDevicesList.fold(0) { acc, dev ->
+                if (!dev.isOnline) return@fold acc
+                val isCam = TuyaDeviceClassifier.isCameraDevice(dev.devId, dev.name, dev.category, dev.productId)
+                acc + when {
+                    isCam -> 5
+                    dev.isSwitchOn -> 12
+                    else -> 0
+                }
+            }
+            val dailyKwh = String.format(java.util.Locale.US, "%.2f", (estWatts * 8.0) / 1000.0)
+            ProfileDialogsHelper.showTuyaConfirmDialog(
                 this,
-                title = "ThinkTech Multi-Protocol IoT",
-                message = "Mendukung pairing Bluetooth LE, Wi-Fi 2.4 GHz, Zigbee 3.0, serta standar Matter melalui Tuya Smart Life SDK v7.8.0."
+                title = "Monitor Energi Real-Time",
+                message = "Daya aktif saat ini: $estWatts W\nEstimasi pemakaian harian: ~$dailyKwh kWh\nPerangkat saklar menyala: $activeSwitches unit",
+                confirmText = if (activeSwitches > 0) "Matikan Semua" else "Tutup",
+                confirmColor = ContextCompat.getColor(this, R.color.harmony_blue)
+            ) {
+                if (activeSwitches > 0) {
+                    toggleAllNonCameraDevices(false)
+                    Toast.makeText(this, "Seluruh saklar dimatikan untuk menghemat daya.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        // 4. Value-Added Service: ThinkTech AI Voice Assistant
+        binding.cardExploreAiVoice.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            voiceAssistant.openAssistant(autoListen = true)
+        }
+
+        // 5. Curated 1-Tap Automation Templates
+        binding.rowTemplateMorning.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            installExploreTemplateSchedule(
+                title = "Pagi Cerah",
+                hour = 6,
+                minute = 30,
+                turnOn = true
+            )
+        }
+        binding.rowTemplateNightOff.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            installExploreTemplateSchedule(
+                title = "Hemat Malam",
+                hour = 23,
+                minute = 0,
+                turnOn = false
             )
         }
 
+        // 6. Third-Party Ecosystem & Voice Integrations
         binding.cardExploreVoice.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             ProfileDialogsHelper.showGoogleHomeDialog(this)
         }
+        binding.cardExploreAlexa.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            ProfileDialogsHelper.showTuyaInfoDialog(
+                this,
+                title = "Amazon Alexa",
+                message = "1. Buka aplikasi Amazon Alexa.\n2. Pilih Skills & Games lalu cari \"Smart Life\" atau \"ThinkTech\".\n3. Login dengan akun ThinkTech Anda untuk menyinkronkan perangkat dan skenario secara otomatis."
+            )
+        }
+        binding.cardExploreSiri.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            ProfileDialogsHelper.showTuyaInfoDialog(
+                this,
+                title = "Siri & Pintasan Suara",
+                message = "Gunakan skenario Sekali Sentuh di tab Smart untuk mengontrol seluruh lampu dan saklar dengan satu perintah suara cepat."
+            )
+        }
+        binding.cardExploreProtocol.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            val total = allDevicesList.size
+            val online = allDevicesList.count { dev -> dev.isOnline }
+            ProfileDialogsHelper.showTuyaInfoDialog(
+                this,
+                title = "Diagnostik Protokol & Cloud",
+                message = "Perangkat terhubung: $online / $total online\nCloud Engine: Tuya Smart Life SDK v7.8.0 (Global)\nProtokol didukung: Wi-Fi 2.4 GHz, Bluetooth LE Mesh, Zigbee 3.0, & Matter."
+            )
+        }
+
+        // 7. Device Reset & Pairing Guide
+        binding.cardExploreResetGuide.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            startActivity(Intent(this, com.thinktech.smarthome.ui.pairing.ResetDeviceActivity::class.java))
+        }
+
+        refreshExploreLiveBadges()
+    }
+
+    private fun installExploreTemplateSchedule(title: String, hour: Int, minute: Int, turnOn: Boolean) {
+        val existing = SmartScheduleStore.loadAll(this).any { it.hour == hour && it.minute == minute && it.turnOn == turnOn }
+        if (existing) {
+            Toast.makeText(this, "Jadwal \"$title\" (${String.format(java.util.Locale.US, "%02d:%02d", hour, minute)}) sudah aktif di tab Smart.", Toast.LENGTH_SHORT).show()
+            binding.bottomNavigation.selectedItemId = R.id.nav_smart
+            selectSmartSubTab(automationMode = true)
+            return
+        }
+        SmartScheduleStore.upsert(
+            this,
+            SmartSchedule(
+                title = title,
+                hour = hour,
+                minute = minute,
+                repeatMask = "1111111",
+                deviceId = SmartSchedule.DEVICE_ALL,
+                deviceName = "Semua Saklar",
+                turnOn = turnOn,
+                enabled = true
+            )
+        )
+        refreshSmartAutomations()
+        Toast.makeText(this, "Otomasi \"$title\" berhasil diaktifkan!", Toast.LENGTH_SHORT).show()
+        binding.bottomNavigation.selectedItemId = R.id.nav_smart
+        selectSmartSubTab(automationMode = true)
+    }
+
+    private fun refreshExploreLiveBadges(precomputedWatts: Int? = null) {
+        val camerasCount = allDevicesList.count { dev ->
+            TuyaDeviceClassifier.isCameraDevice(dev.devId, dev.name, dev.category, dev.productId)
+        }
+        binding.tvExploreCloudSub.text = if (camerasCount > 0) {
+            "$camerasCount kamera siap dipantau"
+        } else {
+            "Rekaman awan terenkripsi"
+        }
+
+        val securityIdx = getSharedPreferences("thinktech_explore_prefs", Context.MODE_PRIVATE)
+            .getInt("security_mode_idx", 0)
+            .coerceIn(0, 2)
+        when (securityIdx) {
+            0 -> {
+                binding.tvExploreSecurityBadge.text = "Siaga"
+                binding.tvExploreSecurityBadge.setBackgroundResource(R.drawable.bg_icon_badge_sage)
+                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#0D9488"))
+            }
+            1 -> {
+                binding.tvExploreSecurityBadge.text = "Rumah"
+                binding.tvExploreSecurityBadge.setBackgroundResource(R.drawable.bg_icon_badge_sapphire)
+                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#0A59F7"))
+            }
+            else -> {
+                binding.tvExploreSecurityBadge.text = "Off"
+                binding.tvExploreSecurityBadge.setBackgroundResource(R.drawable.bg_explore_product_stage)
+                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#6E6E73"))
+            }
+        }
+
+        val watts = precomputedWatts ?: allDevicesList.fold(0) { acc, dev ->
+            if (!dev.isOnline) return@fold acc
+            val isCam = TuyaDeviceClassifier.isCameraDevice(dev.devId, dev.name, dev.category, dev.productId)
+            acc + when {
+                isCam -> 5
+                dev.isSwitchOn -> 12
+                else -> 0
+            }
+        }
+        binding.tvExploreEnergyBadge.text = if (watts > 0) "${watts}W" else "Siaga"
     }
 
     private fun setupProfileListeners() {
