@@ -42,7 +42,7 @@ class AppLanguageActivity : AppCompatActivity() {
     }
 
     private fun setupWindowChrome() {
-        val bg = Color.parseColor("#F5F7FA")
+        val bg = Color.parseColor("#F1F3F5")
         @Suppress("DEPRECATION")
         window.statusBarColor = bg
         @Suppress("DEPRECATION")
@@ -128,10 +128,10 @@ class AppLanguageActivity : AppCompatActivity() {
 
             tvBadge.text = lang.badge
             tvBadge.setBackgroundResource(if (isSelected) R.drawable.bg_lang_badge_on else R.drawable.bg_lang_badge_off)
-            tvBadge.setTextColor(Color.parseColor(if (isSelected) "#3B5BFF" else "#4B5563"))
+            tvBadge.setTextColor(Color.parseColor(if (isSelected) "#0A59F7" else "#4B5563"))
 
             tvName.text = lang.nativeName
-            tvName.setTextColor(Color.parseColor(if (isSelected) "#3B5BFF" else "#151922"))
+            tvName.setTextColor(Color.parseColor(if (isSelected) "#0A59F7" else "#151922"))
             tvSub.text = lang.regionSubtitle
 
             flRadio.setBackgroundResource(if (isSelected) R.drawable.bg_lang_radio_on else R.drawable.bg_lang_radio_off)

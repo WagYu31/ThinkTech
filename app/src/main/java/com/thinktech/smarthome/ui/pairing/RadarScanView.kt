@@ -23,19 +23,19 @@ class RadarScanView @JvmOverloads constructor(
     private val innerRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.25f * density
-        color = Color.parseColor("#7C94FF")
+        color = Color.parseColor("#4D8BFF")
     }
 
     private val midRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.15f * density
-        color = Color.parseColor("#AEBFFF")
+        color = Color.parseColor("#99BFFF")
     }
 
     private val outerRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.0f * density
-        color = Color.parseColor("#D6E0FF")
+        color = Color.parseColor("#D5E4FF")
     }
 
     private val pulseFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

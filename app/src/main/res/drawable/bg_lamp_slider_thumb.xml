@@ -7,5 +7,5 @@
     <solid android:color="#FFFFFF" />
     <stroke
         android:width="4dp"
-        android:color="#3B5BFF" />
+        android:color="@color/harmony_blue" />
 </shape>

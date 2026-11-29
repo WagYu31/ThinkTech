@@ -597,8 +597,9 @@ class PairDeviceActivity : AppCompatActivity() {
     }
 
     private fun setupCleanWhiteChrome() {
-        window.statusBarColor = Color.WHITE
-        window.navigationBarColor = Color.WHITE
+        val canvas = Color.parseColor("#F1F3F5")
+        window.statusBarColor = canvas
+        window.navigationBarColor = canvas
         val controller = WindowCompat.getInsetsController(window, window.decorView)
         controller.isAppearanceLightStatusBars = true
         controller.isAppearanceLightNavigationBars = true
@@ -772,7 +773,7 @@ class PairDeviceActivity : AppCompatActivity() {
             if (isSelected) {
                 child.setBackgroundColor(Color.WHITE)
                 indicator?.visibility = View.VISIBLE
-                tv?.setTextColor(Color.parseColor("#3858FF"))
+                tv?.setTextColor(Color.parseColor("#0A59F7"))
                 tv?.typeface = boldFont ?: Typeface.DEFAULT_BOLD
             } else {
                 child.setBackgroundColor(Color.parseColor("#F3F5F9"))
@@ -789,7 +790,7 @@ class PairDeviceActivity : AppCompatActivity() {
         if (isSelected) {
             tabBinding.root.setBackgroundColor(Color.WHITE)
             tabBinding.viewTabIndicator.visibility = View.VISIBLE
-            tabBinding.tvCategoryName.setTextColor(Color.parseColor("#3858FF"))
+            tabBinding.tvCategoryName.setTextColor(Color.parseColor("#0A59F7"))
             tabBinding.tvCategoryName.typeface = boldFont ?: Typeface.DEFAULT_BOLD
         } else {
             tabBinding.root.setBackgroundColor(Color.parseColor("#F3F5F9"))
@@ -828,7 +829,7 @@ class PairDeviceActivity : AppCompatActivity() {
         }
         val tvCatCount = TextView(this).apply {
             text = "${categoryDevices.size} model"
-            setTextColor(Color.parseColor("#3858FF"))
+            setTextColor(Color.parseColor("#0A59F7"))
             textSize = 11f
             typeface = semiBoldFont ?: Typeface.DEFAULT_BOLD
             setBackgroundResource(R.drawable.bg_harmony_soft_blue_pill)

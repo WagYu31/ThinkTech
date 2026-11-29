@@ -42,9 +42,9 @@ class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Seamless #F4F6FB immersion matching ThinkTech Splash HTML canvas
-        window.statusBarColor = Color.parseColor("#F4F6FB")
-        window.navigationBarColor = Color.parseColor("#F4F6FB")
+        // Seamless #F1F3F5 porcelain immersion matching unified HarmonyOS canvas
+        window.statusBarColor = Color.parseColor("#F1F3F5")
+        window.navigationBarColor = Color.parseColor("#F1F3F5")
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = (
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE or

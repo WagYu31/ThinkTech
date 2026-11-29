@@ -1262,17 +1262,17 @@ class MainActivity : AppCompatActivity() {
         binding.panelSmartTapToRun.visibility = if (automationMode) View.GONE else View.VISIBLE
 
         val activeBg = R.drawable.bg_lamp_tab_active
-        val darkInk = Color.parseColor("#2A303D")
+        val inactiveInk = Color.parseColor("#5E6674")
         if (automationMode) {
             binding.tabSmartAutomation.setBackgroundResource(activeBg)
             binding.tabSmartAutomation.setTextColor(Color.WHITE)
             binding.tabSmartTapToRun.background = null
-            binding.tabSmartTapToRun.setTextColor(darkInk)
+            binding.tabSmartTapToRun.setTextColor(inactiveInk)
         } else {
             binding.tabSmartTapToRun.setBackgroundResource(activeBg)
             binding.tabSmartTapToRun.setTextColor(Color.WHITE)
             binding.tabSmartAutomation.background = null
-            binding.tabSmartAutomation.setTextColor(darkInk)
+            binding.tabSmartAutomation.setTextColor(inactiveInk)
         }
     }
 
@@ -1306,7 +1306,7 @@ class MainActivity : AppCompatActivity() {
         tvTime.text = schedule.formattedTime()
         tvTime.alpha = if (schedule.enabled) 1f else 0.45f
         tvBadge.text = if (schedule.turnOn) "ON" else "OFF"
-        tvBadge.setTextColor(Color.parseColor(if (schedule.turnOn) "#3B5BFF" else "#E11D48"))
+        tvBadge.setTextColor(Color.parseColor(if (schedule.turnOn) "#0A59F7" else "#DC2626"))
         tvTarget.text = schedule.actionSummary()
         tvRepeat.text = "${schedule.repeatSummary()} • Otomasi Cloud"
 

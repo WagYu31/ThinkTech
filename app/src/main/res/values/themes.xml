@@ -38,14 +38,14 @@
         <item name="android:textSize">10.5sp</item>
     </style>
 
-    <!-- Dedicated Clean Splash Screen Theme (matches #F4F6FB ThinkTech Splash) -->
+    <!-- Dedicated Clean Splash Screen Theme (seamless #F1F3F5 porcelain canvas) -->
     <style name="Theme.ThinkTech.Splash" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:statusBarColor">#F4F6FB</item>
+        <item name="android:statusBarColor">#F1F3F5</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">#F4F6FB</item>
+        <item name="android:navigationBarColor">#F1F3F5</item>
         <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:windowBackground">#F4F6FB</item>
-        <item name="android:windowSplashScreenBackground">#F4F6FB</item>
+        <item name="android:windowBackground">#F1F3F5</item>
+        <item name="android:windowSplashScreenBackground">#F1F3F5</item>
         <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
     </style>
 </resources>

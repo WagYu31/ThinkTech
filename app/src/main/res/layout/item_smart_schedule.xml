@@ -45,7 +45,7 @@
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="2dp"
                 android:text="ON"
-                android:textColor="#3B5BFF"
+                android:textColor="@color/harmony_blue"
                 android:textSize="10.5sp" />
         </LinearLayout>
 

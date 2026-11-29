@@ -182,8 +182,9 @@ class ConnectingDeviceActivity : AppCompatActivity() {
     }
 
     private fun setupCleanWhiteChrome() {
-        window.statusBarColor = Color.WHITE
-        window.navigationBarColor = Color.WHITE
+        val canvas = Color.parseColor("#F1F3F5")
+        window.statusBarColor = canvas
+        window.navigationBarColor = canvas
         val controller = WindowCompat.getInsetsController(window, window.decorView)
         controller.isAppearanceLightStatusBars = true
         controller.isAppearanceLightNavigationBars = true
@@ -267,7 +268,7 @@ class ConnectingDeviceActivity : AppCompatActivity() {
         binding.layoutRetryActions.visibility = View.GONE
         binding.tvConnectingStatusLabel.text = "Connecting..."
         binding.tvConnectingStatusLabel.setTextColor(Color.parseColor("#666B75"))
-        binding.tvConnectingPercent.setTextColor(Color.parseColor("#3858FF"))
+        binding.tvConnectingPercent.setTextColor(Color.parseColor("#0A59F7"))
         binding.tvConnectingStepDetail.text = initialDetail
         startDeviceFloatAnimation()
     }

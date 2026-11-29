@@ -151,7 +151,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Jaringan Wi-Fi 2.4 GHz"
-                    android:textColor="#1E40AF"
+                    android:textColor="@color/harmony_blue"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -193,12 +193,12 @@
         app:boxCornerRadiusBottomStart="14dp"
         app:boxCornerRadiusTopEnd="14dp"
         app:boxCornerRadiusTopStart="14dp"
-        app:boxStrokeColor="#3858FF"
+        app:boxStrokeColor="#0A59F7"
         app:boxStrokeWidth="1.5dp"
         app:boxStrokeWidthFocused="2dp"
-        app:hintTextColor="#3858FF"
+        app:hintTextColor="#0A59F7"
         app:startIconDrawable="@drawable/ic_input_wifi"
-        app:startIconTint="#3858FF">
+        app:startIconTint="#0A59F7">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etDialogSsid"
@@ -226,10 +226,10 @@
         app:boxCornerRadiusBottomStart="14dp"
         app:boxCornerRadiusTopEnd="14dp"
         app:boxCornerRadiusTopStart="14dp"
-        app:boxStrokeColor="#3858FF"
+        app:boxStrokeColor="#0A59F7"
         app:boxStrokeWidth="1.5dp"
         app:boxStrokeWidthFocused="2dp"
-        app:hintTextColor="#3858FF"
+        app:hintTextColor="#0A59F7"
         app:passwordToggleEnabled="true"
         app:passwordToggleTint="#666B75"
         app:startIconDrawable="@drawable/ic_input_lock"

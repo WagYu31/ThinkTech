@@ -302,7 +302,7 @@ class HarmonyLampDialView @JvmOverloads constructor(
 
             tickPaint.strokeWidth = if (nearThumb || isCardinal) 1.5f * density else 1.05f * density
             tickPaint.color = when {
-                nearThumb && isPowerOn -> Color.parseColor("#3B5BFF")
+                nearThumb && isPowerOn -> Color.parseColor("#0A59F7")
                 isCardinal -> Color.parseColor("#B6BFCE")
                 else -> Color.parseColor("#D5DBE5")
             }
@@ -393,7 +393,7 @@ class HarmonyLampDialView @JvmOverloads constructor(
         }
         val text = "${kelvin}K • $label"
         kelvinTextPaint.textSize = 11.5f * scaledDensity
-        kelvinTextPaint.color = if (isPowerOn) Color.parseColor("#3B5BFF") else Color.parseColor("#8A909E")
+        kelvinTextPaint.color = if (isPowerOn) Color.parseColor("#0A59F7") else Color.parseColor("#8A909E")
 
         val textW = kelvinTextPaint.measureText(text)
         val pillW = textW + 24f * density

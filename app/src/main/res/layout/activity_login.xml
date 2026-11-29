@@ -53,25 +53,26 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:letterSpacing="-0.03"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:letterSpacing="-0.035"
                 android:text="ThinkTech"
-                android:textColor="@color/thinktech_dark"
-                android:textSize="34sp"
-                android:textStyle="bold" />
+                android:textColor="@color/harmony_ink"
+                android:textSize="34sp" />
 
             <!-- Subtitle -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:letterSpacing="0.01"
+                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:letterSpacing="0.005"
                 android:text="Intelligent Living, Effortlessly Unified."
-                android:textColor="@color/thinktech_slate"
+                android:textColor="@color/harmony_ink_secondary"
                 android:textSize="14sp" />
 
         </LinearLayout>
 
-        <!-- Bottom Action Buttons Container (21st.dev Style CTAs) -->
+        <!-- Bottom Action Buttons Container (Apple / Huawei Quiet-Luxury Pill CTAs) -->
         <LinearLayout
             android:id="@+id/bottomActionsContainer"
             android:layout_width="match_parent"
@@ -90,15 +91,15 @@
                 android:background="@drawable/btn_thinktech_primary"
                 android:drawableEnd="@drawable/ic_arrow_right_c"
                 android:drawablePadding="10dp"
-                android:elevation="4dp"
-                android:letterSpacing="0.01"
+                android:elevation="2dp"
+                android:fontFamily="@font/plus_jakarta_sans_bold"
                 android:paddingStart="24dp"
                 android:paddingEnd="20dp"
+                android:stateListAnimator="@null"
                 android:text="Sign In with Existing Account"
                 android:textAllCaps="false"
                 android:textColor="@color/text_white"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textSize="15sp" />
 
             <!-- Secondary CTA: Create Account -->
             <androidx.appcompat.widget.AppCompatButton
@@ -107,13 +108,13 @@
                 android:layout_height="54dp"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/btn_thinktech_secondary"
-                android:elevation="1dp"
-                android:letterSpacing="0.01"
+                android:elevation="0dp"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:stateListAnimator="@null"
                 android:text="Create Account"
                 android:textAllCaps="false"
-                android:textColor="@color/thinktech_dark"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:textColor="@color/harmony_ink"
+                android:textSize="15sp" />
 
             <!-- Tertiary CTA: Explore as Guest -->
             <TextView

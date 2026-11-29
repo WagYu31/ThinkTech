@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6FB"
+    android:background="@color/harmony_canvas"
     android:clipChildren="false"
     android:clipToPadding="false">
 
@@ -57,7 +57,7 @@
                 android:includeFontPadding="false"
                 android:letterSpacing="-0.045"
                 android:text="tech"
-                android:textColor="#2B4DFF"
+                android:textColor="@color/harmony_blue"
                 android:textSize="44sp" />
         </LinearLayout>
 

@@ -60,7 +60,7 @@ class ScheduleTimeActivity : AppCompatActivity() {
     }
 
     private fun setupWindowChrome() {
-        val bg = Color.parseColor("#F5F7FA")
+        val bg = Color.parseColor("#F1F3F5")
         @Suppress("DEPRECATION")
         window.statusBarColor = bg
         @Suppress("DEPRECATION")
@@ -299,7 +299,7 @@ class ScheduleTimeActivity : AppCompatActivity() {
             tv.setTextColor(if (on) Color.WHITE else Color.parseColor("#4B5563"))
         }
 
-        val blue = Color.parseColor("#3B5BFF")
+        val blue = Color.parseColor("#0A59F7")
         val ink = Color.parseColor("#2A303D")
         binding.btnRepeatDaily.setTextColor(if (mask == "1111111") blue else ink)
         binding.btnRepeatWorkdays.setTextColor(if (mask == "0111110") blue else ink)

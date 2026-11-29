@@ -65,18 +65,18 @@ class HarmonyRadialClockView @JvmOverloads constructor(
         style = Paint.Style.STROKE
         strokeWidth = 2.4f * density
         strokeCap = Paint.Cap.ROUND
-        color = Color.parseColor("#3B5BFF")
+        color = Color.parseColor("#0A59F7")
     }
     private val pivotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#3B5BFF")
+        color = Color.parseColor("#0A59F7")
     }
     private val badgeGlowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }
     private val badgeFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#3B5BFF")
+        color = Color.parseColor("#0A59F7")
     }
     private val outerTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER

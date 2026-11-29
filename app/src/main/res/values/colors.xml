@@ -6,18 +6,21 @@
     <color name="tuya_orange_light">#FF8A65</color>
     <color name="tuya_orange_bg">#FFF3E0</color>
 
-    <!-- Huawei HarmonyOS / AI Life Flagship Design Tokens -->
+    <!-- Huawei HarmonyOS / Apple Quiet-Luxury Flagship Design Tokens -->
     <color name="harmony_canvas">#F1F3F5</color>
     <color name="harmony_surface">#FFFFFF</color>
     <color name="harmony_surface_sub">#F5F7FA</color>
+    <color name="harmony_mist_track">#E7EAEF</color>
+    <color name="harmony_rim">#E6EAF0</color>
     <color name="harmony_divider">#ECEFF3</color>
+    <color name="harmony_obsidian">#181C24</color>
     <color name="harmony_blue">#0A59F7</color>
     <color name="harmony_blue_dark">#0642C4</color>
     <color name="harmony_blue_soft">#EDF4FF</color>
-    <color name="harmony_cyan">#00A8D8</color>
-    <color name="harmony_ink">#191919</color>
-    <color name="harmony_ink_secondary">#666B75</color>
-    <color name="harmony_ink_muted">#9398A2</color>
+    <color name="harmony_cyan">#009AC7</color>
+    <color name="harmony_ink">#15181E</color>
+    <color name="harmony_ink_secondary">#5E6674</color>
+    <color name="harmony_ink_muted">#8E96A4</color>
     <color name="harmony_shadow">#160A192F</color>
 
     <!-- HyperOS / Semantic compatibility tokens mapped cleanly to HarmonyOS -->
@@ -77,14 +80,14 @@
     <color name="device_online">#00B37E</color>
     <color name="device_offline">#A7ACB5</color>
 
-    <!-- ThinkTech Official Brand Palette -->
-    <color name="thinktech_blue">#2B4DFF</color>
-    <color name="thinktech_blue_dark">#1D3BD6</color>
-    <color name="thinktech_blue_light">#5C7CFA</color>
+    <!-- ThinkTech Official Brand Palette (Unified to HarmonyOS Sapphire & Obsidian) -->
+    <color name="thinktech_blue">#0A59F7</color>
+    <color name="thinktech_blue_dark">#0642C4</color>
+    <color name="thinktech_blue_light">#4D8BFF</color>
     <color name="thinktech_blue_soft">#EDF4FF</color>
-    <color name="thinktech_blue_glow">#202B4DFF</color>
-    <color name="thinktech_dark">#191919</color>
-    <color name="thinktech_slate">#666B75</color>
-    <color name="thinktech_slate_light">#9398A2</color>
-    <color name="thinktech_track">#E8EEFB</color>
+    <color name="thinktech_blue_glow">#200A59F7</color>
+    <color name="thinktech_dark">#15181E</color>
+    <color name="thinktech_slate">#5E6674</color>
+    <color name="thinktech_slate_light">#8E96A4</color>
+    <color name="thinktech_track">#E7EAEF</color>
 </resources>

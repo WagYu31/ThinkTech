@@ -1,29 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Clean Ice-Blue to Crisp White Modern Gradient -->
+    <!-- Serene Apple/Huawei Porcelain Architectural Canvas -->
     <item>
         <shape>
             <gradient
                 android:angle="270"
-                android:startColor="#EEF5FF"
-                android:centerColor="#F8FAFC"
+                android:centerColor="#F5F7FA"
                 android:endColor="#FFFFFF"
+                android:startColor="#F1F3F5"
                 android:type="linear" />
         </shape>
     </item>
-
-    <!-- Top Soft Ambient Cyan/Blue Glow -->
+    <!-- Whisper-soft top optical sapphire daylight glow -->
     <item
-        android:top="-120dp"
+        android:height="360dp"
         android:left="20dp"
         android:right="20dp"
-        android:height="400dp">
+        android:top="-120dp">
         <shape>
             <gradient
-                android:gradientRadius="260dp"
-                android:startColor="#253256F2"
-                android:centerColor="#083877FF"
+                android:centerColor="#080A59F7"
                 android:endColor="#00FFFFFF"
+                android:gradientRadius="250dp"
+                android:startColor="#180A59F7"
                 android:type="radial" />
         </shape>
     </item>

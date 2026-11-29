@@ -691,7 +691,7 @@ object ProfileDialogsHelper {
             text = "${currentLang.nativeName} ›"
             textSize = 13f
             typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.parseColor("#3B5BFF"))
+            setTextColor(Color.parseColor("#0A59F7"))
         }
         cardLanguage.addView(ivLangIcon)
         cardLanguage.addView(tvLangLabel)

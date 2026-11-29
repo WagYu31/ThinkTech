@@ -33,7 +33,7 @@ class HarmonyConnectRingView @JvmOverloads constructor(
         style = Paint.Style.STROKE
         strokeWidth = 4.8f * density
         strokeCap = Paint.Cap.ROUND
-        color = Color.parseColor("#3858FF")
+        color = Color.parseColor("#0A59F7")
     }
 
     private val glowTipPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

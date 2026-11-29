@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/harmony_canvas"
     android:fitsSystemWindows="true">
 
     <!-- ========================================================== -->
@@ -13,27 +13,28 @@
         android:id="@+id/layoutNormalMode"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#FFFFFF"
+        android:background="@color/harmony_canvas"
         android:orientation="vertical">
 
         <!-- 1. Top Clean Navigation Toolbar -->
         <RelativeLayout
             android:id="@+id/layoutTopToolbar"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="#FFFFFF"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp">
+            android:layout_height="58dp"
+            android:background="@color/harmony_canvas"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
 
             <ImageButton
                 android:id="@+id/btnBackPairing"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_harmony_circle_btn"
                 android:contentDescription="Kembali"
-                android:src="@drawable/ic_arrow_back"
+                android:padding="8dp"
+                android:src="@drawable/ic_chevron_left"
                 app:tint="@color/harmony_ink" />
 
             <TextView
@@ -49,12 +50,13 @@
 
             <ImageButton
                 android:id="@+id/btnTopScanQr"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_harmony_circle_btn"
                 android:contentDescription="Scan QR"
+                android:padding="9dp"
                 android:src="@drawable/ic_qr_scan"
                 app:tint="@color/harmony_ink" />
         </RelativeLayout>
@@ -153,7 +155,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:background="@drawable/bg_hyperos_status_dot"
-                        android:backgroundTint="#3858FF">
+                        android:backgroundTint="#0A59F7">
 
                         <ImageView
                             android:layout_width="11dp"
@@ -168,7 +170,7 @@
                         android:layout_height="20dp"
                         android:layout_marginStart="5dp"
                         android:background="@drawable/bg_hyperos_status_dot"
-                        android:backgroundTint="#3858FF">
+                        android:backgroundTint="#0A59F7">
 
                         <ImageView
                             android:layout_width="11dp"
@@ -300,7 +302,7 @@
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="3dp"
                         android:text="Learn more"
-                        android:textColor="#3858FF"
+                        android:textColor="#0A59F7"
                         android:textSize="12.5sp" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -335,7 +337,7 @@
                         android:layout_width="17dp"
                         android:layout_height="17dp"
                         android:src="@drawable/ic_search"
-                        app:tint="#3858FF" />
+                        app:tint="#0A59F7" />
 
                     <TextView
                         android:id="@+id/tvSearchTriggerHint"
@@ -361,7 +363,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:background="#F5F7FA"
+                    android:background="@color/harmony_canvas"
                     android:orientation="horizontal">
 
                     <androidx.core.widget.NestedScrollView
@@ -487,7 +489,7 @@
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#F5F7FA"
+            android:background="@color/harmony_canvas"
             android:fillViewport="true"
             android:overScrollMode="never"
             android:scrollbars="vertical">

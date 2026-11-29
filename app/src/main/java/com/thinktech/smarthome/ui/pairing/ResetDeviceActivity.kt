@@ -87,7 +87,7 @@ class ResetDeviceActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         // Light status bar with dark icons (matching Tuya UI)
-        window.statusBarColor = Color.WHITE
+        window.statusBarColor = Color.parseColor("#F1F3F5")
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = true
 
         deviceName = intent.getStringExtra(EXTRA_DEVICE_NAME) ?: "Outlet Listrik"

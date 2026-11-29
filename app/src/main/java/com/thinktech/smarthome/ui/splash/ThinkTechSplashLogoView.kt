@@ -27,12 +27,12 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
 
     // Paints
     private val housePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#2B4DFF")
+        color = Color.parseColor("#0A59F7")
         style = Paint.Style.FILL
     }
 
     private val cutoutPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#F4F6FB")
+        color = Color.parseColor("#F1F3F5")
         style = Paint.Style.FILL
     }
 

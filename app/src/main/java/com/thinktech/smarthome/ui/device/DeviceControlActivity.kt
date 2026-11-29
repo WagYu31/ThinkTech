@@ -460,7 +460,7 @@ class DeviceControlActivity : AppCompatActivity() {
             ls.swatchRgb3 to "#FFCC00",
             ls.swatchRgb4 to "#34C759",
             ls.swatchRgb5 to "#00C7E6",
-            ls.swatchRgb6 to "#3B5BFF",
+            ls.swatchRgb6 to "#0A59F7",
             ls.swatchRgb7 to "#9333EA"
         )
         swatches.forEach { (view, hex) ->
@@ -693,7 +693,7 @@ class DeviceControlActivity : AppCompatActivity() {
 
         // Live Hex Readout & Sliders Percentage
         ls.tvRgbReadout.text = hexStr
-        ls.tvRgbReadout.setTextColor(if (isOn) Color.parseColor("#3B5BFF") else Color.parseColor("#8A909E"))
+        ls.tvRgbReadout.setTextColor(if (isOn) Color.parseColor("#0A59F7") else Color.parseColor("#8A909E"))
         ls.tvLightBrightnessPct.text = "${lightBrightnessPct}%"
         ls.tvLightSaturationPct.text = "${(lightSat * 100f).toInt()}%"
 
@@ -1291,7 +1291,7 @@ class DeviceControlActivity : AppCompatActivity() {
                 tvTime.text = schedule.formattedTime()
                 tvTime.alpha = if (schedule.enabled) 1f else 0.45f
                 tvBadge.text = if (schedule.turnOn) "ON" else "OFF"
-                tvBadge.setTextColor(Color.parseColor(if (schedule.turnOn) "#3B5BFF" else "#E11D48"))
+                tvBadge.setTextColor(Color.parseColor(if (schedule.turnOn) "#0A59F7" else "#E11D48"))
                 tvTarget.text = schedule.actionSummary()
                 tvRepeat.text = "${schedule.repeatSummary()} • Otomasi Cloud"
 
