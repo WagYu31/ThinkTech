@@ -1371,11 +1371,18 @@ class MainActivity : AppCompatActivity() {
     private fun setupExploreListeners() {
         val securityPrefs = getSharedPreferences("thinktech_explore_prefs", Context.MODE_PRIVATE)
 
-        // Header Quick Actions: QR Scanner & Add Device
+        // Header Quick Actions: QR Scanner, Editorial Hero & Add Device
         binding.btnExploreQrScan.setOnClickListener {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             ProfileDialogsHelper.showQrScannerDialog(this)
         }
+        val openSmartScenes: (View) -> Unit = { v ->
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            binding.bottomNavigation.selectedItemId = R.id.nav_smart
+            selectSmartSubTab(automationMode = false)
+        }
+        binding.cardExploreEditorialHero.setOnClickListener(openSmartScenes)
+        binding.btnExploreHeroAction.setOnClickListener(openSmartScenes)
         val launchPairing: (View) -> Unit = { v ->
             v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             openPairingScreen()
@@ -1584,18 +1591,15 @@ class MainActivity : AppCompatActivity() {
         when (securityIdx) {
             0 -> {
                 binding.tvExploreSecurityBadge.text = "Siaga"
-                binding.tvExploreSecurityBadge.setBackgroundResource(R.drawable.bg_icon_badge_sage)
                 binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#0D9488"))
             }
             1 -> {
                 binding.tvExploreSecurityBadge.text = "Rumah"
-                binding.tvExploreSecurityBadge.setBackgroundResource(R.drawable.bg_icon_badge_sapphire)
                 binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#0A59F7"))
             }
             else -> {
                 binding.tvExploreSecurityBadge.text = "Off"
-                binding.tvExploreSecurityBadge.setBackgroundResource(R.drawable.bg_explore_product_stage)
-                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#6E6E73"))
+                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#86868B"))
             }
         }
 
@@ -1608,7 +1612,7 @@ class MainActivity : AppCompatActivity() {
                 else -> 0
             }
         }
-        binding.tvExploreEnergyBadge.text = if (watts > 0) "${watts}W" else "Siaga"
+        binding.tvExploreEnergyBadge.text = "$watts W"
     }
 
     private fun setupProfileListeners() {
