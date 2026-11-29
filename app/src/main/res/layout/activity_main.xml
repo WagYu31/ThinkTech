@@ -1763,12 +1763,12 @@
                 android:visibility="gone" />
         </FrameLayout>
 
-        <!-- ================= TAB 3: EXPLORE (APPLE STORE × APP STORE TODAY DISCOVERY HUB) ================= -->
+        <!-- ================= TAB 3: EXPLORE (NATIVE APPLE iOS 18 SYSTEM GROUPED UI) ================= -->
         <ScrollView
             android:id="@+id/tabExploreContent"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#F5F6F8"
+            android:background="#F2F2F7"
             android:fillViewport="true"
             android:overScrollMode="never"
             android:scrollbars="none"
@@ -1778,497 +1778,90 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingStart="18dp"
+                android:paddingStart="16dp"
                 android:paddingTop="14dp"
-                android:paddingEnd="18dp"
-                android:paddingBottom="100dp">
+                android:paddingEnd="16dp"
+                android:paddingBottom="96dp">
 
-                <!-- 1. Apple App Store "Today" Style Editorial Header -->
+                <!-- 1. Authentic iOS 18 Large Navigation Title + Minimal Bar Actions -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="bottom"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <LinearLayout
+                    <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:fontFamily="@font/inter_display_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.032"
+                        android:text="Explore"
+                        android:textColor="#000000"
+                        android:textSize="32sp" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_display_semibold"
-                            android:letterSpacing="0.09"
-                            android:text="THINKTECH DISCOVER"
-                            android:textColor="#86868B"
-                            android:textSize="10.5sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="1dp"
-                            android:fontFamily="@font/inter_display_bold"
-                            android:includeFontPadding="false"
-                            android:letterSpacing="-0.036"
-                            android:text="Explore"
-                            android:textColor="#1D1D1F"
-                            android:textSize="31sp" />
-                    </LinearLayout>
-
-                    <FrameLayout
+                    <ImageButton
                         android:id="@+id/btnExploreQrScan"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_auth_back_pill"
-                        android:clickable="true"
-                        android:focusable="true">
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Pindai QR"
+                        android:padding="7dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_qr_scan"
+                        app:tint="#007AFF" />
 
-                        <ImageView
-                            android:layout_width="17dp"
-                            android:layout_height="17dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Pindai QR"
-                            android:src="@drawable/ic_qr_scan"
-                            app:tint="#1D1D1F" />
-                    </FrameLayout>
-
-                    <FrameLayout
+                    <ImageButton
                         android:id="@+id/btnExploreAddDevice"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_auth_back_pill"
-                        android:clickable="true"
-                        android:focusable="true">
-
-                        <ImageView
-                            android:layout_width="17dp"
-                            android:layout_height="17dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Tambah Perangkat"
-                            android:src="@drawable/ic_smart_plus"
-                            app:tint="#0A59F7" />
-                    </FrameLayout>
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Tambah Perangkat"
+                        android:padding="7dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_smart_plus"
+                        app:tint="#007AFF" />
                 </LinearLayout>
 
-                <!-- 2. CINEMATIC APPLE EDITORIAL FEATURE STORY CARD -->
-                <com.google.android.material.card.MaterialCardView
+                <!-- 2. Native iOS 18 Search Bar -->
+                <LinearLayout
                     android:id="@+id/cardExploreEditorialHero"
                     android:layout_width="match_parent"
-                    android:layout_height="228dp"
-                    android:layout_marginTop="16dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="#0F141F"
-                    app:cardCornerRadius="26dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="#18000000"
-                    app:strokeWidth="0.75dp">
-
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="Suasana Rumah Pintar"
-                            android:scaleType="centerCrop"
-                            android:src="@drawable/img_explore_editorial_hero" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/bg_explore_editorial_scrim" />
-
-                        <!-- Frosted Glass Eyebrow Tag -->
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="top|start"
-                            android:layout_margin="16dp"
-                            android:background="@drawable/bg_explore_glass_pill"
-                            android:fontFamily="@font/inter_display_semibold"
-                            android:letterSpacing="0.08"
-                            android:paddingHorizontal="11dp"
-                            android:paddingVertical="4.5dp"
-                            android:text="PILIHAN EDITOR"
-                            android:textColor="#FFFFFF"
-                            android:textSize="10sp" />
-
-                        <!-- Editorial Bottom Lockup & White Capsule CTA -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="bottom"
-                            android:gravity="bottom"
-                            android:orientation="horizontal"
-                            android:paddingStart="18dp"
-                            android:paddingEnd="16dp"
-                            android:paddingBottom="18dp">
-
-                            <LinearLayout
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginEnd="12dp"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:fontFamily="@font/inter_display_bold"
-                                    android:includeFontPadding="false"
-                                    android:letterSpacing="-0.03"
-                                    android:lineSpacingMultiplier="1.05"
-                                    android:text="Suasana Malam,\nSekali Sentuh."
-                                    android:textColor="#FFFFFF"
-                                    android:textSize="23sp" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="5dp"
-                                    android:fontFamily="@font/inter_text_regular"
-                                    android:text="Pencahayaan hangat &amp; keamanan otomatis."
-                                    android:textColor="#D4DFEE"
-                                    android:textSize="12.5sp" />
-                            </LinearLayout>
-
-                            <TextView
-                                android:id="@+id/btnExploreHeroAction"
-                                android:layout_width="wrap_content"
-                                android:layout_height="34dp"
-                                android:background="@drawable/bg_explore_cta_white"
-                                android:clickable="true"
-                                android:focusable="true"
-                                android:fontFamily="@font/inter_display_semibold"
-                                android:gravity="center"
-                                android:paddingHorizontal="16dp"
-                                android:text="Jelajahi"
-                                android:textColor="#1D1D1F"
-                                android:textSize="13sp" />
-                        </LinearLayout>
-                    </FrameLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- 3. ASYMMETRIC APPLE KEYNOTE BENTO SERVICES MATRIX -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
-                    android:layout_marginTop="22dp"
-                    android:layout_marginBottom="10dp"
-                    android:fontFamily="@font/inter_display_semibold"
-                    android:letterSpacing="-0.01"
-                    android:text="Layanan Pintar"
-                    android:textColor="#1D1D1F"
-                    android:textSize="17sp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="208dp"
-                    android:orientation="horizontal">
-
-                    <!-- Left Tall Midnight Obsidian Bento Anchor: Cloud CCTV -->
-                    <LinearLayout
-                        android:id="@+id/cardExploreCloudStorage"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.05"
-                        android:background="@drawable/bg_explore_bento_obsidian"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
-
-                            <FrameLayout
-                                android:layout_width="38dp"
-                                android:layout_height="38dp"
-                                android:layout_alignParentStart="true"
-                                android:background="@drawable/bg_explore_glass_pill">
-
-                                <ImageView
-                                    android:layout_width="19dp"
-                                    android:layout_height="19dp"
-                                    android:layout_gravity="center"
-                                    android:src="@drawable/ic_explore_cloud_cam"
-                                    app:tint="#FFFFFF" />
-                            </FrameLayout>
-
-                            <TextView
-                                android:id="@+id/tvExploreCloudBadge"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentEnd="true"
-                                android:layout_centerVertical="true"
-                                android:background="@drawable/bg_explore_chip_dark_live"
-                                android:fontFamily="@font/inter_display_semibold"
-                                android:paddingHorizontal="9dp"
-                                android:paddingVertical="3dp"
-                                android:text="24/7"
-                                android:textColor="#34D399"
-                                android:textSize="10.5sp" />
-                        </RelativeLayout>
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_display_semibold"
-                            android:letterSpacing="0.06"
-                            android:text="ENKRIPSI AES-256"
-                            android:textColor="#6B8BFF"
-                            android:textSize="9.5sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:fontFamily="@font/inter_display_bold"
-                            android:letterSpacing="-0.025"
-                            android:text="Cloud CCTV"
-                            android:textColor="#FFFFFF"
-                            android:textSize="19sp" />
-
-                        <TextView
-                            android:id="@+id/tvExploreCloudSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:ellipsize="end"
-                            android:fontFamily="@font/inter_text_regular"
-                            android:lineSpacingMultiplier="1.2"
-                            android:maxLines="2"
-                            android:text="Rekaman awan aman &amp; putar ulang instan"
-                            android:textColor="#98A6C0"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <!-- Right Stacked Twin Apple Sculptural Metric Cards -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_marginStart="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <!-- Top-Right: Big Tabular Live Energy Metric -->
-                        <LinearLayout
-                            android:id="@+id/cardExploreEnergy"
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_apple_scene_tile"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:orientation="vertical"
-                            android:paddingHorizontal="14dp"
-                            android:paddingVertical="12dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:fontFamily="@font/inter_text_medium"
-                                    android:text="Monitor Energi"
-                                    android:textColor="#6E6E73"
-                                    android:textSize="12sp" />
-
-                                <ImageView
-                                    android:layout_width="16dp"
-                                    android:layout_height="16dp"
-                                    android:src="@drawable/ic_scene_energy"
-                                    app:tint="#D97706" />
-                            </LinearLayout>
-
-                            <View
-                                android:layout_width="match_parent"
-                                android:layout_height="0dp"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvExploreEnergyBadge"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter_display_bold"
-                                android:includeFontPadding="false"
-                                android:letterSpacing="-0.03"
-                                android:text="0 W"
-                                android:textColor="#1D1D1F"
-                                android:textSize="24sp" />
-
-                            <TextView
-                                android:id="@+id/tvExploreEnergySub"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:ellipsize="end"
-                                android:fontFamily="@font/inter_text_regular"
-                                android:maxLines="1"
-                                android:text="Daya aktif saat ini"
-                                android:textColor="#86868B"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-
-                        <!-- Bottom-Right: Live Security Guard State -->
-                        <LinearLayout
-                            android:id="@+id/cardExploreSecurity"
-                            android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_marginTop="10dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_apple_scene_tile"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:orientation="vertical"
-                            android:paddingHorizontal="14dp"
-                            android:paddingVertical="12dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:fontFamily="@font/inter_text_medium"
-                                    android:text="Keamanan"
-                                    android:textColor="#6E6E73"
-                                    android:textSize="12sp" />
-
-                                <ImageView
-                                    android:layout_width="16dp"
-                                    android:layout_height="16dp"
-                                    android:src="@drawable/ic_bento_shield"
-                                    app:tint="#0D9488" />
-                            </LinearLayout>
-
-                            <View
-                                android:layout_width="match_parent"
-                                android:layout_height="0dp"
-                                android:layout_weight="1" />
-
-                            <TextView
-                                android:id="@+id/tvExploreSecurityBadge"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter_display_bold"
-                                android:includeFontPadding="false"
-                                android:letterSpacing="-0.025"
-                                android:text="Siaga"
-                                android:textColor="#0D9488"
-                                android:textSize="22sp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:ellipsize="end"
-                                android:fontFamily="@font/inter_text_regular"
-                                android:maxLines="1"
-                                android:text="Ketuk ubah mode jaga"
-                                android:textColor="#86868B"
-                                android:textSize="11.5sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Signature Apple Intelligence Voice Control Strip -->
-                <LinearLayout
-                    android:id="@+id/cardExploreAiVoice"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_explore_voice_obsidian"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_ios_search_bar"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="15dp"
-                    android:paddingVertical="13dp">
+                    android:paddingHorizontal="12dp">
 
-                    <FrameLayout
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:background="@drawable/bg_explore_glass_pill">
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_search"
+                        app:tint="#8E8E93" />
 
-                        <ImageView
-                            android:layout_width="19dp"
-                            android:layout_height="19dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_hyper_mic"
-                            app:tint="#7CB2FF" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
+                    <TextView
+                        android:id="@+id/btnExploreHeroAction"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="13dp"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_display_semibold"
-                            android:letterSpacing="-0.015"
-                            android:text="Asisten Suara ThinkTech AI"
-                            android:textColor="#FFFFFF"
-                            android:textSize="14.5sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="1.5dp"
-                            android:ellipsize="end"
-                            android:fontFamily="@font/inter_text_regular"
-                            android:maxLines="1"
-                            android:text="&quot;Matikan semua lampu ruang tamu&quot;"
-                            android:textColor="#9AA9CB"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <FrameLayout
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:background="@drawable/bg_explore_cta_white">
-
-                        <ImageView
-                            android:layout_width="14dp"
-                            android:layout_height="14dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_chevron_right"
-                            app:tint="#1D1D1F" />
-                    </FrameLayout>
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/inter_text_regular"
+                        android:text="Cari perangkat, kamera, atau layanan"
+                        android:textColor="#8E8E93"
+                        android:textSize="15sp" />
                 </LinearLayout>
 
-                <!-- 4. APPLE STORE HARDWARE GALLERY (BESPOKE STUDIO PRODUCT PHOTOGRAPHY) -->
+                <!-- 3. APPLE STORE CLEAN HARDWARE SHELF (BORDERLESS WHITE ON #F2F2F7) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginEnd="4dp"
                     android:layout_marginBottom="10dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
@@ -2278,19 +1871,19 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:fontFamily="@font/inter_display_semibold"
-                        android:letterSpacing="-0.01"
-                        android:text="Katalog Perangkat"
-                        android:textColor="#1D1D1F"
-                        android:textSize="17sp" />
+                        android:letterSpacing="-0.02"
+                        android:text="Perangkat Kompatibel"
+                        android:textColor="#000000"
+                        android:textSize="18sp" />
 
                     <TextView
                         android:id="@+id/tvExploreSeeAllDevices"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_text_medium"
+                        android:fontFamily="@font/inter_text_regular"
                         android:text="Lihat Semua"
-                        android:textColor="#0A59F7"
-                        android:textSize="13sp" />
+                        android:textColor="#007AFF"
+                        android:textSize="14.5sp" />
                 </LinearLayout>
 
                 <HorizontalScrollView
@@ -2305,18 +1898,17 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
-                        <!-- Hardware 1: Smart Camera 2K (Apple Studio Photography) -->
+                        <!-- Hardware 1: Smart Camera 2K -->
                         <com.google.android.material.card.MaterialCardView
                             android:id="@+id/cardCatalogCamera"
-                            android:layout_width="184dp"
+                            android:layout_width="168dp"
                             android:layout_height="wrap_content"
                             android:clickable="true"
                             android:focusable="true"
                             app:cardBackgroundColor="#FFFFFF"
-                            app:cardCornerRadius="22dp"
+                            app:cardCornerRadius="16dp"
                             app:cardElevation="0dp"
-                            app:strokeColor="#E6EAF0"
-                            app:strokeWidth="0.75dp">
+                            app:strokeWidth="0dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -2325,7 +1917,7 @@
 
                                 <ImageView
                                     android:layout_width="match_parent"
-                                    android:layout_height="126dp"
+                                    android:layout_height="112dp"
                                     android:contentDescription="Smart Camera 2K"
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/img_prod_camera_2k" />
@@ -2334,7 +1926,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:orientation="vertical"
-                                    android:padding="13dp">
+                                    android:padding="12dp">
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -2344,46 +1936,45 @@
                                         android:letterSpacing="-0.02"
                                         android:maxLines="1"
                                         android:text="Smart Camera 2K"
-                                        android:textColor="#1D1D1F"
-                                        android:textSize="14.5sp" />
+                                        android:textColor="#000000"
+                                        android:textSize="14sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
                                         android:fontFamily="@font/inter_text_regular"
-                                        android:text="Wi-Fi • PTZ 360°"
-                                        android:textColor="#86868B"
+                                        android:text="Wi-Fi · PTZ 360°"
+                                        android:textColor="#8E8E93"
                                         android:textSize="12sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
-                                        android:layout_height="30dp"
-                                        android:layout_marginTop="11dp"
-                                        android:background="@drawable/bg_explore_cta_obsidian"
+                                        android:layout_height="28dp"
+                                        android:layout_marginTop="10dp"
+                                        android:background="@drawable/bg_ios_soft_pill"
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:gravity="center"
-                                        android:paddingHorizontal="16dp"
+                                        android:paddingHorizontal="14dp"
                                         android:text="Pasang"
-                                        android:textColor="#FFFFFF"
-                                        android:textSize="12sp" />
+                                        android:textColor="#007AFF"
+                                        android:textSize="12.5sp" />
                                 </LinearLayout>
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
-                        <!-- Hardware 2: Smart Ambient Lamp (Apple Studio Photography) -->
+                        <!-- Hardware 2: Ambient Lamp Pro -->
                         <com.google.android.material.card.MaterialCardView
                             android:id="@+id/cardCatalogLamp"
-                            android:layout_width="184dp"
+                            android:layout_width="168dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="11dp"
+                            android:layout_marginStart="10dp"
                             android:clickable="true"
                             android:focusable="true"
                             app:cardBackgroundColor="#FFFFFF"
-                            app:cardCornerRadius="22dp"
+                            app:cardCornerRadius="16dp"
                             app:cardElevation="0dp"
-                            app:strokeColor="#E6EAF0"
-                            app:strokeWidth="0.75dp">
+                            app:strokeWidth="0dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -2392,8 +1983,8 @@
 
                                 <ImageView
                                     android:layout_width="match_parent"
-                                    android:layout_height="126dp"
-                                    android:contentDescription="Smart Ambient Lamp"
+                                    android:layout_height="112dp"
+                                    android:contentDescription="Ambient Lamp Pro"
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/img_prod_smart_lamp" />
 
@@ -2401,7 +1992,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:orientation="vertical"
-                                    android:padding="13dp">
+                                    android:padding="12dp">
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -2410,47 +2001,46 @@
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:letterSpacing="-0.02"
                                         android:maxLines="1"
-                                        android:text="Ambient Lamp Pro"
-                                        android:textColor="#1D1D1F"
-                                        android:textSize="14.5sp" />
+                                        android:text="Ambient Lamp"
+                                        android:textColor="#000000"
+                                        android:textSize="14sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
                                         android:fontFamily="@font/inter_text_regular"
-                                        android:text="Matter • RGBCW"
-                                        android:textColor="#86868B"
+                                        android:text="Matter · RGBCW"
+                                        android:textColor="#8E8E93"
                                         android:textSize="12sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
-                                        android:layout_height="30dp"
-                                        android:layout_marginTop="11dp"
-                                        android:background="@drawable/bg_explore_cta_obsidian"
+                                        android:layout_height="28dp"
+                                        android:layout_marginTop="10dp"
+                                        android:background="@drawable/bg_ios_soft_pill"
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:gravity="center"
-                                        android:paddingHorizontal="16dp"
+                                        android:paddingHorizontal="14dp"
                                         android:text="Pasang"
-                                        android:textColor="#FFFFFF"
-                                        android:textSize="12sp" />
+                                        android:textColor="#007AFF"
+                                        android:textSize="12.5sp" />
                                 </LinearLayout>
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
-                        <!-- Hardware 3: 3-Gang Smart Switch Pro (Apple Studio Photography) -->
+                        <!-- Hardware 3: Saklar 3-Gang -->
                         <com.google.android.material.card.MaterialCardView
                             android:id="@+id/cardCatalogSwitch"
-                            android:layout_width="184dp"
+                            android:layout_width="168dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="11dp"
+                            android:layout_marginStart="10dp"
                             android:clickable="true"
                             android:focusable="true"
                             app:cardBackgroundColor="#FFFFFF"
-                            app:cardCornerRadius="22dp"
+                            app:cardCornerRadius="16dp"
                             app:cardElevation="0dp"
-                            app:strokeColor="#E6EAF0"
-                            app:strokeWidth="0.75dp">
+                            app:strokeWidth="0dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -2459,8 +2049,8 @@
 
                                 <ImageView
                                     android:layout_width="match_parent"
-                                    android:layout_height="126dp"
-                                    android:contentDescription="Saklar 3-Gang Pro"
+                                    android:layout_height="112dp"
+                                    android:contentDescription="Saklar 3-Gang"
                                     android:scaleType="centerCrop"
                                     android:src="@drawable/img_prod_wall_switch" />
 
@@ -2468,7 +2058,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:orientation="vertical"
-                                    android:padding="13dp">
+                                    android:padding="12dp">
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -2477,30 +2067,30 @@
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:letterSpacing="-0.02"
                                         android:maxLines="1"
-                                        android:text="Saklar 3-Gang Pro"
-                                        android:textColor="#1D1D1F"
-                                        android:textSize="14.5sp" />
+                                        android:text="Saklar 3-Gang"
+                                        android:textColor="#000000"
+                                        android:textSize="14sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
                                         android:fontFamily="@font/inter_text_regular"
-                                        android:text="Wi-Fi + BLE Mesh"
-                                        android:textColor="#86868B"
+                                        android:text="Wi-Fi · BLE Mesh"
+                                        android:textColor="#8E8E93"
                                         android:textSize="12sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
-                                        android:layout_height="30dp"
-                                        android:layout_marginTop="11dp"
-                                        android:background="@drawable/bg_explore_cta_obsidian"
+                                        android:layout_height="28dp"
+                                        android:layout_marginTop="10dp"
+                                        android:background="@drawable/bg_ios_soft_pill"
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:gravity="center"
-                                        android:paddingHorizontal="16dp"
+                                        android:paddingHorizontal="14dp"
                                         android:text="Pasang"
-                                        android:textColor="#FFFFFF"
-                                        android:textSize="12sp" />
+                                        android:textColor="#007AFF"
+                                        android:textSize="12.5sp" />
                                 </LinearLayout>
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
@@ -2508,16 +2098,15 @@
                         <!-- Hardware 4: Smart Door Lock -->
                         <com.google.android.material.card.MaterialCardView
                             android:id="@+id/cardCatalogLock"
-                            android:layout_width="160dp"
+                            android:layout_width="154dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="11dp"
+                            android:layout_marginStart="10dp"
                             android:clickable="true"
                             android:focusable="true"
                             app:cardBackgroundColor="#FFFFFF"
-                            app:cardCornerRadius="22dp"
+                            app:cardCornerRadius="16dp"
                             app:cardElevation="0dp"
-                            app:strokeColor="#E6EAF0"
-                            app:strokeWidth="0.75dp">
+                            app:strokeWidth="0dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -2526,12 +2115,12 @@
 
                                 <FrameLayout
                                     android:layout_width="match_parent"
-                                    android:layout_height="126dp"
-                                    android:background="#F2F4F8">
+                                    android:layout_height="112dp"
+                                    android:background="#F7F7FA">
 
                                     <ImageView
-                                        android:layout_width="56dp"
-                                        android:layout_height="56dp"
+                                        android:layout_width="50dp"
+                                        android:layout_height="50dp"
                                         android:layout_gravity="center"
                                         android:src="@drawable/ic_tuya_lock_door" />
                                 </FrameLayout>
@@ -2540,7 +2129,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:orientation="vertical"
-                                    android:padding="13dp">
+                                    android:padding="12dp">
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -2549,47 +2138,46 @@
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:letterSpacing="-0.02"
                                         android:maxLines="1"
-                                        android:text="Smart Door Lock"
-                                        android:textColor="#1D1D1F"
-                                        android:textSize="14.5sp" />
+                                        android:text="Door Lock"
+                                        android:textColor="#000000"
+                                        android:textSize="14sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
                                         android:fontFamily="@font/inter_text_regular"
-                                        android:text="BLE • Biometrik"
-                                        android:textColor="#86868B"
+                                        android:text="BLE · Sidik Jari"
+                                        android:textColor="#8E8E93"
                                         android:textSize="12sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
-                                        android:layout_height="30dp"
-                                        android:layout_marginTop="11dp"
-                                        android:background="@drawable/bg_explore_cta_obsidian"
+                                        android:layout_height="28dp"
+                                        android:layout_marginTop="10dp"
+                                        android:background="@drawable/bg_ios_soft_pill"
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:gravity="center"
-                                        android:paddingHorizontal="16dp"
+                                        android:paddingHorizontal="14dp"
                                         android:text="Pasang"
-                                        android:textColor="#FFFFFF"
-                                        android:textSize="12sp" />
+                                        android:textColor="#007AFF"
+                                        android:textSize="12.5sp" />
                                 </LinearLayout>
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
 
-                        <!-- Hardware 5: Door & Motion Sensor -->
+                        <!-- Hardware 5: Sensor Pintu -->
                         <com.google.android.material.card.MaterialCardView
                             android:id="@+id/cardCatalogSensor"
-                            android:layout_width="160dp"
+                            android:layout_width="154dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="11dp"
+                            android:layout_marginStart="10dp"
                             android:clickable="true"
                             android:focusable="true"
                             app:cardBackgroundColor="#FFFFFF"
-                            app:cardCornerRadius="22dp"
+                            app:cardCornerRadius="16dp"
                             app:cardElevation="0dp"
-                            app:strokeColor="#E6EAF0"
-                            app:strokeWidth="0.75dp">
+                            app:strokeWidth="0dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -2598,12 +2186,12 @@
 
                                 <FrameLayout
                                     android:layout_width="match_parent"
-                                    android:layout_height="126dp"
-                                    android:background="#F2F4F8">
+                                    android:layout_height="112dp"
+                                    android:background="#F7F7FA">
 
                                     <ImageView
-                                        android:layout_width="56dp"
-                                        android:layout_height="56dp"
+                                        android:layout_width="50dp"
+                                        android:layout_height="50dp"
                                         android:layout_gravity="center"
                                         android:src="@drawable/ic_tuya_sensor_door" />
                                 </FrameLayout>
@@ -2612,7 +2200,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:orientation="vertical"
-                                    android:padding="13dp">
+                                    android:padding="12dp">
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -2622,8 +2210,8 @@
                                         android:letterSpacing="-0.02"
                                         android:maxLines="1"
                                         android:text="Sensor Pintu"
-                                        android:textColor="#1D1D1F"
-                                        android:textSize="14.5sp" />
+                                        android:textColor="#000000"
+                                        android:textSize="14sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -2631,20 +2219,20 @@
                                         android:layout_marginTop="2dp"
                                         android:fontFamily="@font/inter_text_regular"
                                         android:text="Zigbee 3.0"
-                                        android:textColor="#86868B"
+                                        android:textColor="#8E8E93"
                                         android:textSize="12sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
-                                        android:layout_height="30dp"
-                                        android:layout_marginTop="11dp"
-                                        android:background="@drawable/bg_explore_cta_obsidian"
+                                        android:layout_height="28dp"
+                                        android:layout_marginTop="10dp"
+                                        android:background="@drawable/bg_ios_soft_pill"
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:gravity="center"
-                                        android:paddingHorizontal="16dp"
+                                        android:paddingHorizontal="14dp"
                                         android:text="Pasang"
-                                        android:textColor="#FFFFFF"
-                                        android:textSize="12sp" />
+                                        android:textColor="#007AFF"
+                                        android:textSize="12.5sp" />
                                 </LinearLayout>
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
@@ -2652,16 +2240,15 @@
                         <!-- Hardware 6: Universal IR Hub -->
                         <com.google.android.material.card.MaterialCardView
                             android:id="@+id/cardCatalogIrHub"
-                            android:layout_width="160dp"
+                            android:layout_width="154dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="11dp"
+                            android:layout_marginStart="10dp"
                             android:clickable="true"
                             android:focusable="true"
                             app:cardBackgroundColor="#FFFFFF"
-                            app:cardCornerRadius="22dp"
+                            app:cardCornerRadius="16dp"
                             app:cardElevation="0dp"
-                            app:strokeColor="#E6EAF0"
-                            app:strokeWidth="0.75dp">
+                            app:strokeWidth="0dp">
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -2670,12 +2257,12 @@
 
                                 <FrameLayout
                                     android:layout_width="match_parent"
-                                    android:layout_height="126dp"
-                                    android:background="#F2F4F8">
+                                    android:layout_height="112dp"
+                                    android:background="#F7F7FA">
 
                                     <ImageView
-                                        android:layout_width="56dp"
-                                        android:layout_height="56dp"
+                                        android:layout_width="50dp"
+                                        android:layout_height="50dp"
                                         android:layout_gravity="center"
                                         android:src="@drawable/ic_tuya_ir_remote" />
                                 </FrameLayout>
@@ -2684,7 +2271,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:orientation="vertical"
-                                    android:padding="13dp">
+                                    android:padding="12dp">
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -2693,393 +2280,695 @@
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:letterSpacing="-0.02"
                                         android:maxLines="1"
-                                        android:text="Universal IR Hub"
-                                        android:textColor="#1D1D1F"
-                                        android:textSize="14.5sp" />
+                                        android:text="IR Remote Hub"
+                                        android:textColor="#000000"
+                                        android:textSize="14sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="2dp"
                                         android:fontFamily="@font/inter_text_regular"
-                                        android:text="AC • TV • Kipas"
-                                        android:textColor="#86868B"
+                                        android:text="AC · TV · Kipas"
+                                        android:textColor="#8E8E93"
                                         android:textSize="12sp" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
-                                        android:layout_height="30dp"
-                                        android:layout_marginTop="11dp"
-                                        android:background="@drawable/bg_explore_cta_obsidian"
+                                        android:layout_height="28dp"
+                                        android:layout_marginTop="10dp"
+                                        android:background="@drawable/bg_ios_soft_pill"
                                         android:fontFamily="@font/inter_display_semibold"
                                         android:gravity="center"
-                                        android:paddingHorizontal="16dp"
+                                        android:paddingHorizontal="14dp"
                                         android:text="Pasang"
-                                        android:textColor="#FFFFFF"
-                                        android:textSize="12sp" />
+                                        android:textColor="#007AFF"
+                                        android:textSize="12.5sp" />
                                 </LinearLayout>
                             </LinearLayout>
                         </com.google.android.material.card.MaterialCardView>
                     </LinearLayout>
                 </HorizontalScrollView>
 
-                <!-- 5. EDITORIAL AUTOMATION TEMPLATES (BOLD TABULAR TIME + OBSIDIAN PILL) -->
+                <!-- 4. NATIVE iOS 18 INSET GROUPED LIST: LAYANAN RUMAH -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
+                    android:layout_marginStart="14dp"
                     android:layout_marginTop="24dp"
-                    android:layout_marginBottom="10dp"
-                    android:fontFamily="@font/inter_display_semibold"
-                    android:letterSpacing="-0.01"
-                    android:text="Ide Otomasi"
-                    android:textColor="#1D1D1F"
-                    android:textSize="17sp" />
+                    android:layout_marginBottom="7dp"
+                    android:fontFamily="@font/inter_text_regular"
+                    android:letterSpacing="0.03"
+                    android:text="LAYANAN RUMAH"
+                    android:textColor="#6E6E73"
+                    android:textSize="12sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_apple_scene_tile"
+                    android:background="@drawable/bg_ios_grouped_card"
+                    android:orientation="vertical">
+
+                    <!-- Row 1: Cloud Storage CCTV -->
+                    <LinearLayout
+                        android:id="@+id/cardExploreCloudStorage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp">
+
+                        <FrameLayout
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:background="@drawable/bg_ios_sq_blue">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_explore_cloud_cam"
+                                app:tint="#FFFFFF" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="13dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_text_medium"
+                                android:text="Cloud Storage CCTV"
+                                android:textColor="#000000"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvExploreCloudSub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_text_regular"
+                                android:text="Rekaman awan terenkripsi"
+                                android:textColor="#8E8E93"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvExploreCloudBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:fontFamily="@font/inter_text_regular"
+                            android:text="24/7"
+                            android:textColor="#8E8E93"
+                            android:textSize="14.5sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginStart="59dp"
+                        android:background="#E5E5EA" />
+
+                    <!-- Row 2: Keamanan Rumah -->
+                    <LinearLayout
+                        android:id="@+id/cardExploreSecurity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp">
+
+                        <FrameLayout
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:background="@drawable/bg_ios_sq_green">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_bento_shield"
+                                app:tint="#FFFFFF" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="13dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_text_medium"
+                                android:text="Keamanan Rumah"
+                                android:textColor="#000000"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_text_regular"
+                                android:text="Alarm &amp; mode jaga sensor"
+                                android:textColor="#8E8E93"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvExploreSecurityBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:fontFamily="@font/inter_text_regular"
+                            android:text="Siaga"
+                            android:textColor="#8E8E93"
+                            android:textSize="14.5sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginStart="59dp"
+                        android:background="#E5E5EA" />
+
+                    <!-- Row 3: Monitor Energi -->
+                    <LinearLayout
+                        android:id="@+id/cardExploreEnergy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp">
+
+                        <FrameLayout
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:background="@drawable/bg_ios_sq_orange">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_scene_energy"
+                                app:tint="#FFFFFF" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="13dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_text_medium"
+                                android:text="Monitor Energi"
+                                android:textColor="#000000"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvExploreEnergySub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_text_regular"
+                                android:text="Estimasi daya aktif"
+                                android:textColor="#8E8E93"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvExploreEnergyBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:fontFamily="@font/inter_text_regular"
+                            android:text="0 W"
+                            android:textColor="#8E8E93"
+                            android:textSize="14.5sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginStart="59dp"
+                        android:background="#E5E5EA" />
+
+                    <!-- Row 4: Asisten Suara -->
+                    <LinearLayout
+                        android:id="@+id/cardExploreAiVoice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp">
+
+                        <FrameLayout
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:background="@drawable/bg_ios_sq_indigo">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_hyper_mic"
+                                app:tint="#FFFFFF" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="13dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_text_medium"
+                                android:text="Asisten Suara"
+                                android:textColor="#000000"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_text_regular"
+                                android:text="Kontrol saklar &amp; lampu lewat suara"
+                                android:textColor="#8E8E93"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 5. NATIVE iOS 18 INSET GROUPED LIST: REKOMENDASI JADWAL -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="7dp"
+                    android:fontFamily="@font/inter_text_regular"
+                    android:letterSpacing="0.03"
+                    android:text="REKOMENDASI JADWAL"
+                    android:textColor="#6E6E73"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_ios_grouped_card"
                     android:orientation="vertical">
 
                     <LinearLayout
                         android:id="@+id/rowTemplateMorning"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="16dp"
-                        android:paddingVertical="14dp">
-
-                        <TextView
-                            android:layout_width="64dp"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_display_bold"
-                            android:letterSpacing="-0.03"
-                            android:text="06:30"
-                            android:textColor="#D97706"
-                            android:textSize="20sp" />
+                        android:paddingVertical="12dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginEnd="10dp"
+                            android:layout_marginEnd="12dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter_display_semibold"
-                                android:letterSpacing="-0.02"
-                                android:text="Pagi Cerah"
-                                android:textColor="#1D1D1F"
-                                android:textSize="14.5sp" />
+                                android:fontFamily="@font/inter_text_medium"
+                                android:text="Pagi Cerah · 06:30"
+                                android:textColor="#000000"
+                                android:textSize="15.5sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="1.5dp"
+                                android:layout_marginTop="1dp"
                                 android:fontFamily="@font/inter_text_regular"
-                                android:text="Nyalakan lampu utama tiap pagi"
-                                android:textColor="#86868B"
-                                android:textSize="12sp" />
+                                android:text="Nyalakan lampu utama setiap hari"
+                                android:textColor="#8E8E93"
+                                android:textSize="12.5sp" />
                         </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="30dp"
-                            android:background="@drawable/bg_explore_cta_obsidian"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_ios_soft_pill"
                             android:fontFamily="@font/inter_display_semibold"
                             android:gravity="center"
                             android:paddingHorizontal="13dp"
-                            android:text="Aktifkan"
-                            android:textColor="#FFFFFF"
-                            android:textSize="12sp" />
+                            android:text="Tambah"
+                            android:textColor="#007AFF"
+                            android:textSize="12.5sp" />
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
-                        android:layout_height="0.7dp"
+                        android:layout_height="0.5dp"
                         android:layout_marginStart="16dp"
-                        android:layout_marginEnd="16dp"
-                        android:background="#EDF0F5" />
+                        android:background="#E5E5EA" />
 
                     <LinearLayout
                         android:id="@+id/rowTemplateNightOff"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="16dp"
-                        android:paddingVertical="14dp">
-
-                        <TextView
-                            android:layout_width="64dp"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_display_bold"
-                            android:letterSpacing="-0.03"
-                            android:text="23:00"
-                            android:textColor="#0A59F7"
-                            android:textSize="20sp" />
+                        android:paddingVertical="12dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginEnd="10dp"
+                            android:layout_marginEnd="12dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter_display_semibold"
-                                android:letterSpacing="-0.02"
-                                android:text="Hemat Malam"
-                                android:textColor="#1D1D1F"
-                                android:textSize="14.5sp" />
+                                android:fontFamily="@font/inter_text_medium"
+                                android:text="Hemat Malam · 23:00"
+                                android:textColor="#000000"
+                                android:textSize="15.5sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="1.5dp"
+                                android:layout_marginTop="1dp"
                                 android:fontFamily="@font/inter_text_regular"
                                 android:text="Matikan saklar tidak terpakai"
-                                android:textColor="#86868B"
-                                android:textSize="12sp" />
+                                android:textColor="#8E8E93"
+                                android:textSize="12.5sp" />
                         </LinearLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="30dp"
-                            android:background="@drawable/bg_explore_cta_obsidian"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_ios_soft_pill"
                             android:fontFamily="@font/inter_display_semibold"
                             android:gravity="center"
                             android:paddingHorizontal="13dp"
-                            android:text="Aktifkan"
-                            android:textColor="#FFFFFF"
-                            android:textSize="12sp" />
+                            android:text="Tambah"
+                            android:textColor="#007AFF"
+                            android:textSize="12.5sp" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- 6. COMPACT 4-COLUMN ECOSYSTEM INTEGRATION DOCK -->
+                <!-- 6. NATIVE iOS 18 INSET GROUPED LIST: INTEGRASI PIHAK KETIGA -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="2dp"
+                    android:layout_marginStart="14dp"
                     android:layout_marginTop="24dp"
-                    android:layout_marginBottom="10dp"
-                    android:fontFamily="@font/inter_display_semibold"
-                    android:letterSpacing="-0.01"
-                    android:text="Integrasi Ekosistem"
-                    android:textColor="#1D1D1F"
-                    android:textSize="17sp" />
+                    android:layout_marginBottom="7dp"
+                    android:fontFamily="@font/inter_text_regular"
+                    android:letterSpacing="0.03"
+                    android:text="INTEGRASI PIHAK KETIGA"
+                    android:textColor="#6E6E73"
+                    android:textSize="12sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_apple_scene_tile"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="6dp"
-                    android:paddingVertical="14dp">
+                    android:background="@drawable/bg_ios_grouped_card"
+                    android:orientation="vertical">
 
                     <LinearLayout
                         android:id="@+id/cardExploreVoice"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp">
 
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_explore_product_stage">
-
-                            <ImageView
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_service_google" />
-                        </FrameLayout>
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_service_google" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="7dp"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
                             android:fontFamily="@font/inter_text_medium"
-                            android:text="Google"
-                            android:textColor="#1D1D1F"
-                            android:textSize="12sp" />
+                            android:text="Google Home"
+                            android:textColor="#000000"
+                            android:textSize="15.5sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
                     </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginStart="54dp"
+                        android:background="#E5E5EA" />
 
                     <LinearLayout
                         android:id="@+id/cardExploreAlexa"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp">
 
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_icon_badge_sky">
-
-                            <ImageView
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_service_alexa" />
-                        </FrameLayout>
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_service_alexa" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="7dp"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
                             android:fontFamily="@font/inter_text_medium"
-                            android:text="Alexa"
-                            android:textColor="#1D1D1F"
-                            android:textSize="12sp" />
+                            android:text="Amazon Alexa"
+                            android:textColor="#000000"
+                            android:textSize="15.5sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
                     </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginStart="54dp"
+                        android:background="#E5E5EA" />
 
                     <LinearLayout
                         android:id="@+id/cardExploreSiri"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp">
 
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_icon_badge_indigo">
-
-                            <ImageView
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_service_siri" />
-                        </FrameLayout>
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_service_siri" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="7dp"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
                             android:fontFamily="@font/inter_text_medium"
-                            android:text="Siri"
-                            android:textColor="#1D1D1F"
-                            android:textSize="12sp" />
+                            android:text="Siri &amp; Pintasan"
+                            android:textColor="#000000"
+                            android:textSize="15.5sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
                     </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginStart="54dp"
+                        android:background="#E5E5EA" />
 
                     <LinearLayout
                         android:id="@+id/cardExploreProtocol"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        android:gravity="center"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp">
 
                         <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_icon_badge_sapphire">
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:background="@drawable/bg_ios_sq_blue">
 
                             <ImageView
-                                android:layout_width="21dp"
-                                android:layout_height="21dp"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/ic_hyper_protocol"
-                                app:tint="#0A59F7" />
+                                app:tint="#FFFFFF" />
                         </FrameLayout>
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="7dp"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
                             android:fontFamily="@font/inter_text_medium"
-                            android:text="Matter"
-                            android:textColor="#1D1D1F"
-                            android:textSize="12sp" />
+                            android:text="Matter &amp; Protokol Jaringan"
+                            android:textColor="#000000"
+                            android:textSize="15.5sp" />
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- 7. COMPACT RESET & NETWORK SUPPORT ROW -->
+                <!-- 7. BANTUAN PERANGKAT -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="7dp"
+                    android:fontFamily="@font/inter_text_regular"
+                    android:letterSpacing="0.03"
+                    android:text="BANTUAN"
+                    android:textColor="#6E6E73"
+                    android:textSize="12sp" />
+
                 <LinearLayout
-                    android:id="@+id/cardExploreResetGuide"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_apple_scene_tile"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="14dp">
-
-                    <FrameLayout
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_explore_product_stage">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_input_wifi"
-                            app:tint="#1D1D1F" />
-                    </FrameLayout>
+                    android:background="@drawable/bg_ios_grouped_card"
+                    android:orientation="vertical">
 
                     <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:id="@+id/cardExploreResetGuide"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp">
+
+                        <FrameLayout
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_ios_sq_gray">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_input_wifi"
+                                app:tint="#FFFFFF" />
+                        </FrameLayout>
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/inter_display_semibold"
-                            android:letterSpacing="-0.02"
+                            android:layout_marginStart="13dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/inter_text_medium"
                             android:text="Panduan Reset &amp; Pairing Wi-Fi"
-                            android:textColor="#1D1D1F"
-                            android:textSize="14.5sp" />
+                            android:textColor="#000000"
+                            android:textSize="15.5sp" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="1.5dp"
-                            android:fontFamily="@font/inter_text_regular"
-                            android:text="Langkah cepat reset saklar, lampu &amp; kamera"
-                            android:textColor="#86868B"
-                            android:textSize="12sp" />
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="#C7C7CC" />
                     </LinearLayout>
-
-                    <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
-                        android:src="@drawable/ic_chevron_right"
-                        app:tint="#AEAEB2" />
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>

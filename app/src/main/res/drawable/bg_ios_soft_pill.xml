@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#18000000">
+    android:color="#22007AFF">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#FFFFFF" />
+            <!-- Authentic Apple App Store / iOS 18 Soft Tinted Action Pill -->
+            <solid android:color="#F2F2F7" />
             <corners android:radius="999dp" />
         </shape>
     </item>

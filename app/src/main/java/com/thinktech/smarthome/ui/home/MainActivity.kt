@@ -1371,22 +1371,17 @@ class MainActivity : AppCompatActivity() {
     private fun setupExploreListeners() {
         val securityPrefs = getSharedPreferences("thinktech_explore_prefs", Context.MODE_PRIVATE)
 
-        // Header Quick Actions: QR Scanner, Editorial Hero & Add Device
+        // Header Quick Actions: QR Scanner, Search Bar & Add Device
         binding.btnExploreQrScan.setOnClickListener {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             ProfileDialogsHelper.showQrScannerDialog(this)
         }
-        val openSmartScenes: (View) -> Unit = { v ->
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-            binding.bottomNavigation.selectedItemId = R.id.nav_smart
-            selectSmartSubTab(automationMode = false)
-        }
-        binding.cardExploreEditorialHero.setOnClickListener(openSmartScenes)
-        binding.btnExploreHeroAction.setOnClickListener(openSmartScenes)
         val launchPairing: (View) -> Unit = { v ->
             v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             openPairingScreen()
         }
+        binding.cardExploreEditorialHero.setOnClickListener(launchPairing)
+        binding.btnExploreHeroAction.setOnClickListener(launchPairing)
         binding.btnExploreAddDevice.setOnClickListener(launchPairing)
         binding.tvExploreSeeAllDevices.setOnClickListener(launchPairing)
         binding.cardCatalogCamera.setOnClickListener(launchPairing)
@@ -1591,15 +1586,15 @@ class MainActivity : AppCompatActivity() {
         when (securityIdx) {
             0 -> {
                 binding.tvExploreSecurityBadge.text = "Siaga"
-                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#0D9488"))
+                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#34C759"))
             }
             1 -> {
                 binding.tvExploreSecurityBadge.text = "Rumah"
-                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#0A59F7"))
+                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#007AFF"))
             }
             else -> {
                 binding.tvExploreSecurityBadge.text = "Off"
-                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#86868B"))
+                binding.tvExploreSecurityBadge.setTextColor(Color.parseColor("#8E8E93"))
             }
         }
 
