@@ -421,6 +421,12 @@ object AppLanguageManager {
         // Profile / Tab Saya & App Language
         "Akun Saya" to mapOf("en" to "My Account", "ms" to "Akaun Saya", "zh" to "我的账户", "ja" to "マイアカウント"),
         "Cloud Global Aktif" to mapOf("en" to "Global Cloud Active", "ms" to "Awan Global Aktif", "zh" to "全球云服务已连接", "ja" to "グローバルクラウド有効"),
+        "Tuya Cloud · Terhubung" to mapOf("en" to "Tuya Cloud · Connected", "ms" to "Tuya Cloud · Bersambung", "zh" to "Tuya Cloud · 已连接", "ja" to "Tuya Cloud · 接続済み"),
+        "RUMAH & PREFERENSI" to mapOf("en" to "HOME & PREFERENCES", "ms" to "RUMAH & KEUTAMAAN", "zh" to "家庭与偏好", "ja" to "ホームと設定"),
+        "INTEGRASI & LAYANAN" to mapOf("en" to "INTEGRATIONS & SERVICES", "ms" to "INTEGRASI & PERKHIDMATAN", "zh" to "集成与服务", "ja" to "連携とサービス"),
+        "DUKUNGAN" to mapOf("en" to "SUPPORT", "ms" to "SOKONGAN", "zh" to "支持与帮助", "ja" to "サポート"),
+        "Manajemen Rumah & Ruangan" to mapOf("en" to "Home & Room Management", "ms" to "Pengurusan Rumah & Bilik", "zh" to "家庭与房间管理", "ja" to "ホーム・部屋管理"),
+        "Bantuan & Masukan" to mapOf("en" to "Help & Feedback", "ms" to "Bantuan & Maklum Balas", "zh" to "帮助与反馈", "ja" to "ヘルプとフィードバック"),
         "Bahasa Aplikasi" to mapOf("en" to "App Language", "ms" to "Bahasa Aplikasi", "zh" to "应用语言", "ja" to "アプリの言語"),
         "Cari bahasa..." to mapOf("en" to "Search language...", "ms" to "Cari bahasa...", "zh" to "搜索语言...", "ja" to "言語を検索..."),
         "Terapkan Bahasa" to mapOf("en" to "Apply Language", "ms" to "Gunakan Bahasa", "zh" to "应用语言", "ja" to "言語を適用"),

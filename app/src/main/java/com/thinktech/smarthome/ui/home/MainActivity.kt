@@ -205,6 +205,11 @@ class MainActivity : AppCompatActivity() {
         val aiVis = if (showAiBar) View.VISIBLE else View.GONE
         binding.layoutFloatingAiBar.visibility = aiVis
         binding.viewAiBottomScrim.visibility = aiVis
+        window.statusBarColor = if (activeView == binding.tabExploreContent || activeView == binding.tabMeContent) {
+            Color.parseColor("#F2F2F7")
+        } else {
+            ContextCompat.getColor(this, R.color.harmony_canvas)
+        }
         AppLanguageManager.localizeActivity(this)
     }
 
@@ -241,6 +246,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.tvProfileName.text = displayName
         binding.tvProfileEmail.text = cleanEmail
+        binding.tvProfileInitials.text = computeProfileInitials(displayName)
         binding.tvHomeName.text = savedHomeName?.takeIf { it.isNotBlank() } ?: "Rumah Saya"
 
         val roomCount = if (!savedRoomsStr.isNullOrBlank()) {
@@ -249,6 +255,16 @@ class MainActivity : AppCompatActivity() {
             4
         }
         binding.tvProfileRoomCount.text = roomCount.toString()
+    }
+
+    private fun computeProfileInitials(name: String): String {
+        val parts = name.trim().split(Regex("[\\s._-]+")).filter { it.isNotBlank() }
+        return when {
+            parts.size >= 2 -> "${parts[0].first()}${parts[1].first()}".uppercase()
+            parts.size == 1 && parts[0].length >= 2 -> parts[0].take(2).uppercase()
+            parts.size == 1 -> parts[0].uppercase()
+            else -> "TT"
+        }
     }
 
     private fun setupRecyclerView() {
