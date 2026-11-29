@@ -3,73 +3,75 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/harmony_canvas"
+    android:background="#F2F2F7"
     android:fitsSystemWindows="true">
 
     <!-- ========================================================== -->
-    <!-- NORMAL MODE: NEARBY DEVICES ORBIT RADAR + ADD MANUAL TABS  -->
+    <!-- NORMAL MODE: NEARBY RADAR + FULL-WIDTH iOS 18 CATALOG      -->
     <!-- ========================================================== -->
     <LinearLayout
         android:id="@+id/layoutNormalMode"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/harmony_canvas"
+        android:background="#F2F2F7"
         android:orientation="vertical">
 
-        <!-- 1. Top Clean Navigation Toolbar -->
+        <!-- 1. Native Apple iOS 18 Navigation Bar -->
         <RelativeLayout
             android:id="@+id/layoutTopToolbar"
             android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:background="@color/harmony_canvas"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp">
+            android:layout_height="54dp"
+            android:background="#F2F2F7"
+            android:paddingStart="10dp"
+            android:paddingEnd="12dp">
 
             <ImageButton
                 android:id="@+id/btnBackPairing"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:background="@drawable/bg_harmony_circle_btn"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Kembali"
-                android:padding="8dp"
+                android:padding="9dp"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_chevron_left"
-                app:tint="@color/harmony_ink" />
+                app:tint="#007AFF" />
 
             <TextView
                 android:id="@+id/tvToolbarTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:fontFamily="@font/plus_jakarta_sans_bold"
+                android:fontFamily="@font/inter_display_semibold"
                 android:letterSpacing="-0.02"
-                android:text="Add Device"
-                android:textColor="@color/harmony_ink"
-                android:textSize="18sp" />
+                android:text="Tambah Perangkat"
+                android:textColor="#000000"
+                android:textSize="17sp" />
 
             <ImageButton
                 android:id="@+id/btnTopScanQr"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:background="@drawable/bg_harmony_circle_btn"
-                android:contentDescription="Scan QR"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Pindai QR"
                 android:padding="9dp"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_qr_scan"
-                app:tint="@color/harmony_ink" />
+                app:tint="#007AFF" />
         </RelativeLayout>
 
-        <!-- 2. Segmented Tab Switcher (Nearby Devices | Add Manual) -->
+        <!-- 2. Native iOS 18 White-on-Mist Segmented Control -->
         <LinearLayout
             android:id="@+id/layoutPairSegment"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="6dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/bg_pair_tab_track"
+            android:layout_height="38dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_ios_segment_track"
             android:orientation="horizontal"
             android:padding="3dp">
 
@@ -78,13 +80,15 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:background="@drawable/bg_pair_tab_active"
+                android:background="@drawable/bg_ios_segment_active"
                 android:clickable="true"
+                android:elevation="1dp"
                 android:focusable="true"
-                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:fontFamily="@font/inter_display_semibold"
                 android:gravity="center"
-                android:text="Nearby Devices"
-                android:textColor="#FFFFFF"
+                android:letterSpacing="-0.01"
+                android:text="Pindai Sekitar"
+                android:textColor="#000000"
                 android:textSize="13.5sp" />
 
             <TextView
@@ -94,10 +98,11 @@
                 android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
-                android:fontFamily="@font/plus_jakarta_sans_medium"
+                android:fontFamily="@font/inter_text_medium"
                 android:gravity="center"
-                android:text="Add Manual"
-                android:textColor="#4B5563"
+                android:letterSpacing="-0.01"
+                android:text="Pilih Manual"
+                android:textColor="#6E6E73"
                 android:textSize="13.5sp" />
         </LinearLayout>
 
@@ -107,43 +112,44 @@
             android:layout_height="0dp"
             android:layout_weight="1">
 
-            <!-- ========== TAB 1: NEARBY DEVICES (CONCENTRIC ORBIT RADAR) ========== -->
+            <!-- ========== TAB 1: NEARBY DEVICES (AUTO DISCOVERY RADAR) ========== -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layoutNearbyMode"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="#F2F2F7"
                 android:clipChildren="false"
                 android:clipToPadding="false"
-                android:paddingBottom="22dp"
+                android:paddingBottom="24dp"
                 android:visibility="visible">
 
                 <TextView
                     android:id="@+id/tvSearchingNearby"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="26dp"
-                    android:fontFamily="@font/plus_jakarta_sans_bold"
+                    android:layout_marginTop="28dp"
+                    android:fontFamily="@font/inter_display_bold"
                     android:gravity="center"
-                    android:letterSpacing="-0.02"
-                    android:text="Looking for nearby devices..."
-                    android:textColor="@color/harmony_ink"
-                    android:textSize="20sp"
+                    android:letterSpacing="-0.025"
+                    android:text="Mencari perangkat sekitar..."
+                    android:textColor="#000000"
+                    android:textSize="21sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Wi-Fi + Bluetooth Status Pill -->
+                <!-- Clean Porcelain Wi-Fi + Bluetooth Status Pill -->
                 <LinearLayout
                     android:id="@+id/layoutWifiBtPill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_pair_info_pill"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_ios_grouped_card"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="8dp"
+                    android:paddingStart="10dp"
                     android:paddingTop="6dp"
                     android:paddingEnd="14dp"
                     android:paddingBottom="6dp"
@@ -151,51 +157,35 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvSearchingNearby">
 
-                    <FrameLayout
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="@drawable/bg_hyperos_status_dot"
-                        android:backgroundTint="#0A59F7">
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_input_wifi"
+                        app:tint="#007AFF" />
 
-                        <ImageView
-                            android:layout_width="11dp"
-                            android:layout_height="11dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_input_wifi"
-                            app:tint="#FFFFFF" />
-                    </FrameLayout>
-
-                    <FrameLayout
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
                         android:layout_marginStart="5dp"
-                        android:background="@drawable/bg_hyperos_status_dot"
-                        android:backgroundTint="#0A59F7">
-
-                        <ImageView
-                            android:layout_width="11dp"
-                            android:layout_height="11dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_bluetooth_clean"
-                            app:tint="#FFFFFF" />
-                    </FrameLayout>
+                        android:src="@drawable/ic_bluetooth_clean"
+                        app:tint="#007AFF" />
 
                     <TextView
                         android:id="@+id/tvPairingModeHint"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:fontFamily="@font/plus_jakarta_sans_medium"
-                        android:text="Turn on your Wifi &amp; Bluetooth to connect"
-                        android:textColor="@color/harmony_ink_secondary"
-                        android:textSize="11.5sp" />
+                        android:fontFamily="@font/inter_text_regular"
+                        android:text="Pastikan Wi-Fi &amp; Bluetooth aktif"
+                        android:textColor="#6E6E73"
+                        android:textSize="12.5sp" />
                 </LinearLayout>
 
                 <!-- Concentric 3-Ring Orbit Radar Stage -->
                 <FrameLayout
                     android:id="@+id/flRadarOrbitStage"
-                    android:layout_width="324dp"
-                    android:layout_height="324dp"
+                    android:layout_width="320dp"
+                    android:layout_height="320dp"
                     android:clipChildren="false"
                     android:clipToPadding="false"
                     app:layout_constraintBottom_toTopOf="@id/tvAutoAddCountdown"
@@ -211,11 +201,11 @@
                     <!-- Centered Hub Avatar -->
                     <FrameLayout
                         android:id="@+id/flCenterHub"
-                        android:layout_width="82dp"
-                        android:layout_height="82dp"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
                         android:layout_gravity="center"
                         android:background="@drawable/bg_harmony_switch_power_on"
-                        android:elevation="6dp"
+                        android:elevation="2dp"
                         android:padding="4dp">
 
                         <ImageView
@@ -236,37 +226,40 @@
                         android:clipToPadding="false" />
                 </FrameLayout>
 
-                <!-- Subtle Auto-Add Countdown Strip (Visible only when devices are found) -->
+                <!-- Subtle Auto-Add Countdown Strip -->
                 <TextView
                     android:id="@+id/tvAutoAddCountdown"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:fontFamily="@font/plus_jakarta_sans_medium"
+                    android:fontFamily="@font/inter_text_regular"
                     android:gravity="center"
-                    android:text="Tap a detected device on the radar to connect"
-                    android:textColor="@color/harmony_ink_secondary"
-                    android:textSize="12sp"
+                    android:text="Ketuk perangkat yang terdeteksi untuk menghubungkan"
+                    android:textColor="#6E6E73"
+                    android:textSize="12.5sp"
                     android:visibility="gone"
                     app:layout_constraintBottom_toTopOf="@id/btnConnectAllDevices"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
 
-                <!-- Primary Pill CTA: Connect to All Devices -->
+                <!-- Primary iOS 18 Filled CTA -->
                 <TextView
                     android:id="@+id/btnConnectAllDevices"
-                    android:layout_width="244dp"
-                    android:layout_height="50dp"
-                    android:layout_marginBottom="22dp"
-                    android:background="@drawable/bg_pair_connect_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
+                    android:layout_marginBottom="18dp"
+                    android:background="@drawable/btn_thinktech_primary"
                     android:clickable="true"
-                    android:elevation="4dp"
+                    android:elevation="0dp"
                     android:focusable="true"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:fontFamily="@font/inter_display_semibold"
                     android:gravity="center"
-                    android:text="Connect to All Devices"
+                    android:letterSpacing="-0.01"
+                    android:text="Pindai Ulang Perangkat"
                     android:textColor="#FFFFFF"
-                    android:textSize="14.5sp"
+                    android:textSize="15.5sp"
                     app:layout_constraintBottom_toTopOf="@id/layoutHelpFooter"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent" />
@@ -285,126 +278,114 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/plus_jakarta_sans_medium"
-                        android:text="Can't find your devices?"
-                        android:textColor="@color/harmony_ink_muted"
+                        android:fontFamily="@font/inter_text_regular"
+                        android:text="Perangkat belum ditemukan?"
+                        android:textColor="#8E8E93"
                         android:textSize="12.5sp" />
 
                     <TextView
                         android:id="@+id/tvLearnMore"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="2dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:clickable="true"
                         android:focusable="true"
-                        android:fontFamily="@font/plus_jakarta_sans_semibold"
+                        android:fontFamily="@font/inter_text_medium"
                         android:paddingHorizontal="10dp"
-                        android:paddingVertical="3dp"
-                        android:text="Learn more"
-                        android:textColor="#0A59F7"
-                        android:textSize="12.5sp" />
+                        android:paddingVertical="4dp"
+                        android:text="Pelajari cara pairing"
+                        android:textColor="#007AFF"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- ========== TAB 2: ADD MANUAL (HUAWEI AI LIFE PRODUCT SHOWCASE) ========== -->
+            <!-- ========== TAB 2: ADD MANUAL (FULL-WIDTH APPLE iOS 18 CATALOG) ========== -->
             <LinearLayout
                 android:id="@+id/layoutManualMode"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#FFFFFF"
+                android:background="#F2F2F7"
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <!-- Full-Width Clean Search Pill -->
+                <!-- Native iOS 18 Search Bar -->
                 <LinearLayout
                     android:id="@+id/btnOpenSearchMode"
                     android:layout_width="match_parent"
-                    android:layout_height="42dp"
-                    android:layout_marginStart="20dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="16dp"
                     android:layout_marginTop="12dp"
-                    android:layout_marginEnd="20dp"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_manual_search_pill"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/bg_ios_search_bar"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="14dp">
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
 
                     <ImageView
-                        android:layout_width="17dp"
-                        android:layout_height="17dp"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
                         android:src="@drawable/ic_search"
-                        app:tint="#0A59F7" />
+                        app:tint="#8E8E93" />
 
                     <TextView
                         android:id="@+id/tvSearchTriggerHint"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
+                        android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:ellipsize="end"
-                        android:fontFamily="@font/plus_jakarta_sans_regular"
+                        android:fontFamily="@font/inter_text_regular"
                         android:maxLines="1"
-                        android:text="Cari perangkat (Kamera, Lampu, Saklar...)"
-                        android:textColor="@color/harmony_ink_muted"
-                        android:textSize="13sp" />
+                        android:text="Cari saklar, kamera, lampu, atau sensor"
+                        android:textColor="#8E8E93"
+                        android:textSize="14.5sp" />
                 </LinearLayout>
 
-                <View
+                <!-- Full-Width Horizontal Single-Line Category Pill Rail (No Cramped Sidebar!) -->
+                <HorizontalScrollView
                     android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#ECEFF4" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="8dp"
+                    android:scrollbars="none">
 
-                <!-- Two-Column Master-Detail Showcase (Cool Rail + Floating White Cards) -->
-                <LinearLayout
+                    <LinearLayout
+                        android:id="@+id/layoutCategoryTabsContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingBottom="4dp" />
+                </HorizontalScrollView>
+
+                <!-- Full-Width Spacious iOS 18 Grouped Hardware Catalog -->
+                <androidx.core.widget.NestedScrollView
+                    android:id="@+id/scrollDeviceCatalog"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
+                    android:layout_marginTop="6dp"
                     android:layout_weight="1"
-                    android:background="@color/harmony_canvas"
-                    android:orientation="horizontal">
+                    android:background="#F2F2F7"
+                    android:fillViewport="true"
+                    android:overScrollMode="never"
+                    android:scrollbars="none">
 
-                    <androidx.core.widget.NestedScrollView
-                        android:layout_width="104dp"
-                        android:layout_height="match_parent"
-                        android:background="#F3F5F9"
-                        android:fillViewport="true"
-                        android:overScrollMode="never"
-                        android:scrollbars="none">
-
-                        <LinearLayout
-                            android:id="@+id/layoutCategoryTabsContainer"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="#F3F5F9"
-                            android:orientation="vertical"
-                            android:paddingTop="4dp"
-                            android:paddingBottom="40dp" />
-                    </androidx.core.widget.NestedScrollView>
-
-                    <androidx.core.widget.NestedScrollView
-                        android:id="@+id/scrollDeviceCatalog"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:background="#F7F8FB"
-                        android:fillViewport="true"
-                        android:overScrollMode="never"
-                        android:scrollbars="none">
-
-                        <LinearLayout
-                            android:id="@+id/layoutDeviceCatalogContainer"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:paddingStart="12dp"
-                            android:paddingTop="12dp"
-                            android:paddingEnd="12dp"
-                            android:paddingBottom="44dp" />
-                    </androidx.core.widget.NestedScrollView>
-                </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/layoutDeviceCatalogContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="48dp" />
+                </androidx.core.widget.NestedScrollView>
             </LinearLayout>
         </FrameLayout>
     </LinearLayout>
@@ -416,13 +397,14 @@
         android:id="@+id/layoutSearchMode"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#FFFFFF"
+        android:background="#F2F2F7"
         android:orientation="vertical"
         android:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="56dp"
+            android:background="#F2F2F7"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="8dp"
@@ -430,28 +412,30 @@
 
             <ImageButton
                 android:id="@+id/btnBackSearch"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Back"
-                android:src="@drawable/ic_arrow_back"
-                app:tint="@color/harmony_ink" />
+                android:contentDescription="Kembali"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_chevron_left"
+                app:tint="#007AFF" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="42dp"
+                android:layout_height="40dp"
                 android:layout_marginStart="4dp"
-                android:background="@drawable/bg_search_category_pill"
+                android:background="@drawable/bg_ios_search_bar"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="14dp"
+                android:paddingStart="12dp"
                 android:paddingEnd="12dp">
 
                 <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
                     android:src="@drawable/ic_search"
-                    app:tint="#64748B" />
+                    app:tint="#8E8E93" />
 
                 <EditText
                     android:id="@+id/etSearchQuery"
@@ -460,13 +444,14 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:background="@null"
-                    android:hint="Search for a category"
+                    android:fontFamily="@font/inter_text_regular"
+                    android:hint="Cari perangkat atau kategori"
                     android:imeOptions="actionSearch"
                     android:inputType="text"
                     android:maxLines="1"
-                    android:textColor="@color/harmony_ink"
-                    android:textColorHint="#94A3B8"
-                    android:textSize="14sp" />
+                    android:textColor="#000000"
+                    android:textColorHint="#8E8E93"
+                    android:textSize="15sp" />
 
                 <ImageView
                     android:id="@+id/btnClearSearch"
@@ -477,19 +462,14 @@
                     android:focusable="true"
                     android:src="@drawable/ic_close"
                     android:visibility="gone"
-                    app:tint="#94A3B8" />
+                    app:tint="#8E8E93" />
             </LinearLayout>
         </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="#F1F5F9" />
 
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/harmony_canvas"
+            android:background="#F2F2F7"
             android:fillViewport="true"
             android:overScrollMode="never"
             android:scrollbars="vertical">
@@ -504,18 +484,19 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingTop="12dp"
+                    android:paddingTop="8dp"
                     android:paddingBottom="40dp" />
 
                 <TextView
                     android:id="@+id/tvSearchEmpty"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/inter_text_regular"
                     android:gravity="center"
                     android:paddingTop="60dp"
                     android:text="Tidak ada perangkat yang cocok"
-                    android:textColor="#94A3B8"
-                    android:textSize="14sp"
+                    android:textColor="#8E8E93"
+                    android:textSize="14.5sp"
                     android:visibility="gone" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>

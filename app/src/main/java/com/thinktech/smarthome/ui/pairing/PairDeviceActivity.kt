@@ -24,6 +24,7 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -139,9 +140,9 @@ class PairDeviceActivity : AppCompatActivity() {
         // ========================================================
         // 0. FREQUENTLY USED (Flagship Curated Smart Home Essentials)
         // ========================================================
-        TuyaDevice("WiFi 3ch switch", R.drawable.ic_tuya_wifi_3ch_switch, "Frequently Used", "Populer", listOf("wifi", "3ch", "switch", "saklar")),
-        TuyaDevice("Security Camera\nPTZ 360°", R.drawable.ic_tuya_camera_ptz, "Frequently Used", "Populer", listOf("camera", "cctv", "ptz", "kamera")),
-        TuyaDevice("Smart Bulb\nRGB+CCT", R.drawable.ic_tuya_bulb_rgb, "Frequently Used", "Populer", listOf("lamp", "bulb", "rgb", "bohlam")),
+        TuyaDevice("Saklar 3-Gang\nWi-Fi", R.drawable.img_prod_wall_switch, "Frequently Used", "Pilihan Utama", listOf("wifi", "3ch", "switch", "saklar", "3 gang")),
+        TuyaDevice("Smart Camera\nPTZ 360°", R.drawable.img_prod_camera_2k, "Frequently Used", "Pilihan Utama", listOf("camera", "cctv", "ptz", "kamera")),
+        TuyaDevice("Smart Bulb\nRGB+CCT", R.drawable.img_prod_smart_lamp, "Frequently Used", "Pilihan Utama", listOf("lamp", "bulb", "rgb", "bohlam")),
         TuyaDevice("Smart Plug 16A\n(Power Meter)", R.drawable.ic_tuya_plug, "Frequently Used", "Listrik & Soket", listOf("plug", "socket", "colokan", "meter")),
         TuyaDevice("Outlet Listrik", R.drawable.ic_tuya_socket, "Frequently Used", "Listrik & Soket", listOf("socket", "colokan", "outlet")),
         TuyaDevice("Outlet Listrik\n(Gateway)", R.drawable.ic_tuya_socket, "Frequently Used", "Listrik & Soket", listOf("socket", "gateway")),
@@ -597,7 +598,7 @@ class PairDeviceActivity : AppCompatActivity() {
     }
 
     private fun setupCleanWhiteChrome() {
-        val canvas = Color.parseColor("#F1F3F5")
+        val canvas = Color.parseColor("#F2F2F7")
         window.statusBarColor = canvas
         window.navigationBarColor = canvas
         val controller = WindowCompat.getInsetsController(window, window.decorView)
@@ -605,10 +606,8 @@ class PairDeviceActivity : AppCompatActivity() {
         controller.isAppearanceLightNavigationBars = true
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            binding.flCenterHub.outlineSpotShadowColor = 0x263858FF
-            binding.flCenterHub.outlineAmbientShadowColor = 0x103858FF
-            binding.btnConnectAllDevices.outlineSpotShadowColor = 0x553858FF
-            binding.btnConnectAllDevices.outlineAmbientShadowColor = 0x243858FF
+            binding.flCenterHub.outlineSpotShadowColor = 0x1F007AFF
+            binding.flCenterHub.outlineAmbientShadowColor = 0x0C007AFF
         }
     }
 
@@ -621,19 +620,34 @@ class PairDeviceActivity : AppCompatActivity() {
     private fun selectPairTab(nearby: Boolean) {
         isNearbyTabSelected = nearby
         window.decorView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+        val activeFont = ResourcesCompat.getFont(this, R.font.inter_display_semibold)
+        val inactiveFont = ResourcesCompat.getFont(this, R.font.inter_text_medium)
+        val activeElevation = resources.displayMetrics.density * 1f
         if (nearby) {
-            binding.tabNearbyDevices.setBackgroundResource(R.drawable.bg_pair_tab_active)
-            binding.tabNearbyDevices.setTextColor(Color.WHITE)
+            binding.tabNearbyDevices.setBackgroundResource(R.drawable.bg_ios_segment_active)
+            binding.tabNearbyDevices.setTextColor(Color.BLACK)
+            binding.tabNearbyDevices.typeface = activeFont
+            binding.tabNearbyDevices.elevation = activeElevation
+
             binding.tabAddManual.background = null
-            binding.tabAddManual.setTextColor(Color.parseColor("#4B5563"))
+            binding.tabAddManual.setTextColor(Color.parseColor("#6E6E73"))
+            binding.tabAddManual.typeface = inactiveFont
+            binding.tabAddManual.elevation = 0f
+
             binding.layoutNearbyMode.visibility = View.VISIBLE
             binding.layoutManualMode.visibility = View.GONE
             binding.radarScanView.startScan()
         } else {
-            binding.tabAddManual.setBackgroundResource(R.drawable.bg_pair_tab_active)
-            binding.tabAddManual.setTextColor(Color.WHITE)
+            binding.tabAddManual.setBackgroundResource(R.drawable.bg_ios_segment_active)
+            binding.tabAddManual.setTextColor(Color.BLACK)
+            binding.tabAddManual.typeface = activeFont
+            binding.tabAddManual.elevation = activeElevation
+
             binding.tabNearbyDevices.background = null
-            binding.tabNearbyDevices.setTextColor(Color.parseColor("#4B5563"))
+            binding.tabNearbyDevices.setTextColor(Color.parseColor("#6E6E73"))
+            binding.tabNearbyDevices.typeface = inactiveFont
+            binding.tabNearbyDevices.elevation = 0f
+
             binding.layoutNearbyMode.visibility = View.GONE
             binding.layoutManualMode.visibility = View.VISIBLE
             binding.radarScanView.stopScan()
@@ -687,7 +701,7 @@ class PairDeviceActivity : AppCompatActivity() {
         val showPairingTips = View.OnClickListener {
             AlertDialog.Builder(this)
                 .setTitle("Mode Pairing Perangkat")
-                .setMessage("1. Pastikan Wi-Fi (2.4 GHz), Bluetooth, dan Lokasi (GPS) aktif di HP Anda.\n2. Tekan & tahan tombol reset/daya pada perangkat selama 5 detik hingga lampu indikator berkedip cepat.\n3. Jika perangkat belum muncul di radar, gunakan tab Add Manual untuk memilih kategori perangkat.")
+                .setMessage("1. Pastikan Wi-Fi (2.4 GHz), Bluetooth, dan Lokasi (GPS) aktif di HP Anda.\n2. Tekan & tahan tombol reset/daya pada perangkat selama 5 detik hingga lampu indikator berkedip cepat.\n3. Jika perangkat belum muncul di radar, gunakan tab Pilih Manual untuk memilih kategori perangkat.")
                 .setPositiveButton("Pilih Manual") { _, _ -> selectPairTab(nearby = false) }
                 .setNegativeButton("Tutup", null)
                 .show()
@@ -739,17 +753,34 @@ class PairDeviceActivity : AppCompatActivity() {
         }
     }
 
+    private fun categoryDisplayName(raw: String): String = when (raw) {
+        "Frequently Used" -> "Populer"
+        "Electrical" -> "Listrik"
+        "Lighting" -> "Lampu"
+        "Keamanan & Sensor" -> "Sensor"
+        "Large Home Appliances" -> "Elektronik Besar"
+        "Small Home Appliances" -> "Rumah Tangga"
+        "Exercise & Health" -> "Kesehatan"
+        "Gateway Control" -> "Gateway"
+        "Outdoor Travel" -> "Outdoor"
+        "Energy" -> "Energi"
+        "Entertainment" -> "Hiburan"
+        "Industry & Agriculture" -> "Industri"
+        else -> raw
+    }
+
     private fun setupCategoryTabs() {
         binding.layoutCategoryTabsContainer.removeAllViews()
 
         for (category in categories) {
             val tabBinding = ItemTuyaCategoryTabBinding.inflate(layoutInflater, binding.layoutCategoryTabsContainer, false)
-            tabBinding.tvCategoryName.text = category
+            tabBinding.tvCategoryName.text = categoryDisplayName(category)
 
             val isSelected = category == selectedCategory
             applyCategoryTabStyle(tabBinding, isSelected)
 
             tabBinding.root.setOnClickListener {
+                it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
                 selectedCategory = category
                 refreshCategoryTabsSelection()
                 renderCatalog()
@@ -761,42 +792,37 @@ class PairDeviceActivity : AppCompatActivity() {
     }
 
     private fun refreshCategoryTabsSelection() {
-        val boldFont = ResourcesCompat.getFont(this, R.font.plus_jakarta_sans_bold)
-        val mediumFont = ResourcesCompat.getFont(this, R.font.plus_jakarta_sans_medium)
+        val activeFont = ResourcesCompat.getFont(this, R.font.inter_display_semibold)
+        val normalFont = ResourcesCompat.getFont(this, R.font.inter_text_medium)
         for (i in 0 until binding.layoutCategoryTabsContainer.childCount) {
             val child = binding.layoutCategoryTabsContainer.getChildAt(i)
             val category = categories.getOrNull(i) ?: continue
             val isSelected = category == selectedCategory
 
             val tv = child.findViewById<TextView>(R.id.tvCategoryName)
-            val indicator = child.findViewById<View>(R.id.viewTabIndicator)
             if (isSelected) {
-                child.setBackgroundColor(Color.WHITE)
-                indicator?.visibility = View.VISIBLE
-                tv?.setTextColor(Color.parseColor("#0A59F7"))
-                tv?.typeface = boldFont ?: Typeface.DEFAULT_BOLD
+                child.setBackgroundResource(R.drawable.bg_ios_cat_pill_active)
+                tv?.setTextColor(Color.WHITE)
+                tv?.typeface = activeFont ?: Typeface.DEFAULT_BOLD
             } else {
-                child.setBackgroundColor(Color.parseColor("#F3F5F9"))
-                indicator?.visibility = View.INVISIBLE
-                tv?.setTextColor(Color.parseColor("#666B75"))
-                tv?.typeface = mediumFont ?: Typeface.DEFAULT
+                child.setBackgroundResource(R.drawable.bg_ios_cat_pill_inactive)
+                tv?.setTextColor(Color.parseColor("#3A3A3C"))
+                tv?.typeface = normalFont ?: Typeface.DEFAULT
             }
         }
     }
 
     private fun applyCategoryTabStyle(tabBinding: ItemTuyaCategoryTabBinding, isSelected: Boolean) {
-        val boldFont = ResourcesCompat.getFont(this, R.font.plus_jakarta_sans_bold)
-        val mediumFont = ResourcesCompat.getFont(this, R.font.plus_jakarta_sans_medium)
+        val activeFont = ResourcesCompat.getFont(this, R.font.inter_display_semibold)
+        val normalFont = ResourcesCompat.getFont(this, R.font.inter_text_medium)
         if (isSelected) {
-            tabBinding.root.setBackgroundColor(Color.WHITE)
-            tabBinding.viewTabIndicator.visibility = View.VISIBLE
-            tabBinding.tvCategoryName.setTextColor(Color.parseColor("#0A59F7"))
-            tabBinding.tvCategoryName.typeface = boldFont ?: Typeface.DEFAULT_BOLD
+            tabBinding.root.setBackgroundResource(R.drawable.bg_ios_cat_pill_active)
+            tabBinding.tvCategoryName.setTextColor(Color.WHITE)
+            tabBinding.tvCategoryName.typeface = activeFont ?: Typeface.DEFAULT_BOLD
         } else {
-            tabBinding.root.setBackgroundColor(Color.parseColor("#F3F5F9"))
-            tabBinding.viewTabIndicator.visibility = View.INVISIBLE
-            tabBinding.tvCategoryName.setTextColor(Color.parseColor("#666B75"))
-            tabBinding.tvCategoryName.typeface = mediumFont ?: Typeface.DEFAULT
+            tabBinding.root.setBackgroundResource(R.drawable.bg_ios_cat_pill_inactive)
+            tabBinding.tvCategoryName.setTextColor(Color.parseColor("#3A3A3C"))
+            tabBinding.tvCategoryName.typeface = normalFont ?: Typeface.DEFAULT
         }
     }
 
@@ -805,68 +831,60 @@ class PairDeviceActivity : AppCompatActivity() {
 
         val categoryDevices = allDeviceCatalog.filter { it.category == selectedCategory }
         val density = resources.displayMetrics.density
-        val boldFont = ResourcesCompat.getFont(this, R.font.plus_jakarta_sans_bold)
-        val semiBoldFont = ResourcesCompat.getFont(this, R.font.plus_jakarta_sans_semibold)
+        val semiBoldFont = ResourcesCompat.getFont(this, R.font.inter_display_semibold)
+        val regularFont = ResourcesCompat.getFont(this, R.font.inter_text_regular)
 
-        // Category Editorial Header Strip (Category Name + Model Count Pill)
-        val headerRow = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+        // Subtle Native iOS 18 Uppercase Section Caption
+        val tvCatCaption = TextView(this).apply {
+            text = "${categoryDisplayName(selectedCategory).uppercase()} · ${categoryDevices.size} MODEL"
+            setTextColor(Color.parseColor("#6E6E73"))
+            textSize = 12f
+            letterSpacing = 0.03f
+            typeface = regularFont ?: Typeface.DEFAULT
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply {
-                bottomMargin = (10 * density).toInt()
+                bottomMargin = (8 * density).toInt()
             }
-            setPadding((4 * density).toInt(), 0, (4 * density).toInt(), 0)
+            setPadding((12 * density).toInt(), (4 * density).toInt(), (12 * density).toInt(), 0)
         }
-        val tvCatTitle = TextView(this).apply {
-            text = selectedCategory
-            setTextColor(Color.parseColor("#191919"))
-            textSize = 15f
-            typeface = boldFont ?: Typeface.DEFAULT_BOLD
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        }
-        val tvCatCount = TextView(this).apply {
-            text = "${categoryDevices.size} model"
-            setTextColor(Color.parseColor("#0A59F7"))
-            textSize = 11f
-            typeface = semiBoldFont ?: Typeface.DEFAULT_BOLD
-            setBackgroundResource(R.drawable.bg_harmony_soft_blue_pill)
-            setPadding((10 * density).toInt(), (3 * density).toInt(), (10 * density).toInt(), (3 * density).toInt())
-        }
-        headerRow.addView(tvCatTitle)
-        headerRow.addView(tvCatCount)
-        binding.layoutDeviceCatalogContainer.addView(headerRow)
+        binding.layoutDeviceCatalogContainer.addView(tvCatCaption)
 
         if (categoryDevices.isEmpty()) {
             val tvEmpty = TextView(this).apply {
                 text = "Tidak ada perangkat pada kategori ini"
-                setTextColor(Color.parseColor("#9398A2"))
-                textSize = 13f
-                setPadding(0, (32 * density).toInt(), 0, 0)
+                setTextColor(Color.parseColor("#8E8E93"))
+                textSize = 14f
+                typeface = regularFont ?: Typeface.DEFAULT
+                setPadding((12 * density).toInt(), (32 * density).toInt(), 0, 0)
             }
             binding.layoutDeviceCatalogContainer.addView(tvEmpty)
             return
         }
 
         val grouped = categoryDevices.groupBy { it.subcategory }
+        val studioPhotoIcons = setOf(
+            R.drawable.img_prod_wall_switch,
+            R.drawable.img_prod_camera_2k,
+            R.drawable.img_prod_smart_lamp
+        )
 
         for ((subcategory, devices) in grouped) {
-            // Borderless Pure White Grouped Subcategory Card (Huawei AI Life style)
+            // Borderless Pure White iOS 18 Grouped Card (Full Screen Width)
             val groupCard = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                setBackgroundResource(R.drawable.bg_manual_group_card)
+                setBackgroundResource(R.drawable.bg_ios_grouped_card)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply {
-                    bottomMargin = (12 * density).toInt()
+                    bottomMargin = (14 * density).toInt()
                 }
                 setPadding(
-                    (10 * density).toInt(),
                     (12 * density).toInt(),
-                    (10 * density).toInt(),
+                    (14 * density).toInt(),
+                    (12 * density).toInt(),
                     (4 * density).toInt()
                 )
             }
@@ -885,22 +903,37 @@ class PairDeviceActivity : AppCompatActivity() {
             }
             val tvSubHeader = TextView(this).apply {
                 text = subcategory
-                setTextColor(Color.parseColor("#191919"))
-                textSize = 13f
-                typeface = boldFont ?: Typeface.DEFAULT_BOLD
+                setTextColor(Color.BLACK)
+                textSize = 15.5f
+                letterSpacing = -0.02f
+                typeface = semiBoldFont ?: Typeface.DEFAULT_BOLD
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             val tvSubCount = TextView(this).apply {
                 text = "${devices.size}"
-                setTextColor(Color.parseColor("#9398A2"))
-                textSize = 11f
-                typeface = semiBoldFont ?: Typeface.DEFAULT
+                setTextColor(Color.parseColor("#8E8E93"))
+                textSize = 13f
+                typeface = regularFont ?: Typeface.DEFAULT
             }
             subHeaderRow.addView(tvSubHeader)
             subHeaderRow.addView(tvSubCount)
             groupCard.addView(subHeaderRow)
 
-            // Equal 3-Column Grid Rows inside the card
+            // Crisp iOS hairline divider
+            val divider = View(this).apply {
+                setBackgroundColor(Color.parseColor("#F0F0F5"))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    (0.75f * density).toInt().coerceAtLeast(1)
+                ).apply {
+                    bottomMargin = (12 * density).toInt()
+                    marginStart = (4 * density).toInt()
+                    marginEnd = (4 * density).toInt()
+                }
+            }
+            groupCard.addView(divider)
+
+            // Generous Full-Width 3-Column Hardware Grid
             val chunks = devices.chunked(3)
             for (chunk in chunks) {
                 val rowLayout = LinearLayout(this).apply {
@@ -914,6 +947,14 @@ class PairDeviceActivity : AppCompatActivity() {
                 for (device in chunk) {
                     val itemBinding = ItemTuyaDeviceBinding.inflate(layoutInflater, rowLayout, false)
                     itemBinding.ivDeviceIcon.setImageResource(device.iconRes)
+                    if (device.iconRes in studioPhotoIcons) {
+                        itemBinding.ivDeviceIcon.setPadding(0, 0, 0, 0)
+                        itemBinding.ivDeviceIcon.scaleType = ImageView.ScaleType.CENTER_CROP
+                    } else {
+                        val pad = (12 * density).toInt()
+                        itemBinding.ivDeviceIcon.setPadding(pad, pad, pad, pad)
+                        itemBinding.ivDeviceIcon.scaleType = ImageView.ScaleType.FIT_CENTER
+                    }
                     itemBinding.tvDeviceName.text = device.name
 
                     itemBinding.root.setOnClickListener {
@@ -989,11 +1030,12 @@ class PairDeviceActivity : AppCompatActivity() {
 
         val q = query.lowercase()
 
-        // Match against device name, category, subcategory, and Tuya search keywords
+        // Match against device name, category, localized category, subcategory, and Tuya search keywords
         val matches = allDeviceCatalog.filter { dev ->
             dev.name.lowercase().contains(q) ||
                     dev.subcategory.lowercase().contains(q) ||
                     dev.category.lowercase().contains(q) ||
+                    categoryDisplayName(dev.category).lowercase().contains(q) ||
                     dev.searchKeywords.any { it.lowercase().contains(q) }
         }
 
@@ -1003,12 +1045,31 @@ class PairDeviceActivity : AppCompatActivity() {
         }
 
         binding.tvSearchEmpty.visibility = View.GONE
+        val density = resources.displayMetrics.density
+        val studioPhotoIcons = setOf(
+            R.drawable.img_prod_wall_switch,
+            R.drawable.img_prod_camera_2k,
+            R.drawable.img_prod_smart_lamp
+        )
 
         for (device in matches) {
             val itemBinding = ItemTuyaSearchResultBinding.inflate(layoutInflater, binding.layoutSearchResultsList, false)
             itemBinding.ivSearchDeviceIcon.setImageResource(device.iconRes)
+            if (device.iconRes in studioPhotoIcons) {
+                itemBinding.ivSearchDeviceIcon.setPadding(0, 0, 0, 0)
+                itemBinding.ivSearchDeviceIcon.scaleType = ImageView.ScaleType.CENTER_CROP
+            } else {
+                val pad = (9 * density).toInt()
+                itemBinding.ivSearchDeviceIcon.setPadding(pad, pad, pad, pad)
+                itemBinding.ivSearchDeviceIcon.scaleType = ImageView.ScaleType.FIT_CENTER
+            }
             itemBinding.tvSearchDeviceName.text = device.name.replace("\n", " ")
-            itemBinding.tvSearchDeviceCategory.text = "${device.category} • ${device.subcategory}"
+            val catLabel = categoryDisplayName(device.category)
+            itemBinding.tvSearchDeviceCategory.text = if (catLabel.equals(device.subcategory, ignoreCase = true)) {
+                catLabel
+            } else {
+                "$catLabel · ${device.subcategory}"
+            }
 
             itemBinding.root.setOnClickListener {
                 openResetDeviceGuide(device)
@@ -1048,7 +1109,7 @@ class PairDeviceActivity : AppCompatActivity() {
         stopDiscovery()
         isAutoAddCancelled = false
 
-        binding.tvSearchingNearby.text = "Looking for nearby devices..."
+        binding.tvSearchingNearby.text = "Mencari perangkat di sekitar..."
         binding.tvAutoAddCountdown.visibility = View.GONE
         if (isNearbyTabSelected) {
             binding.radarScanView.startScan()
@@ -1065,9 +1126,9 @@ class PairDeviceActivity : AppCompatActivity() {
     private fun updateConnectButtonLabel() {
         val count = discoveredDevices.size
         binding.btnConnectAllDevices.text = when {
-            count == 0 -> "Connect to All Devices"
-            count == 1 -> "Connect Device (1)"
-            else -> "Connect to All Devices ($count)"
+            count == 0 -> "Pindai Ulang"
+            count == 1 -> "Hubungkan Perangkat (1)"
+            else -> "Hubungkan Semua ($count)"
         }
     }
 
@@ -1224,7 +1285,7 @@ class PairDeviceActivity : AppCompatActivity() {
     private fun renderDiscoveredDevices() {
         updateConnectButtonLabel()
         if (discoveredDevices.isNotEmpty()) {
-            binding.tvSearchingNearby.text = "Looking for nearby devices..."
+            binding.tvSearchingNearby.text = "${discoveredDevices.size} perangkat ditemukan"
             binding.tvAutoAddCountdown.visibility = View.VISIBLE
 
             // Polar orbit coordinates matching reference 25_Light_ad (angleDeg, radiusFraction)
