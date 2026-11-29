@@ -46,7 +46,7 @@
                     android:src="@drawable/ic_thinktech_brand_logo" />
             </FrameLayout>
 
-            <!-- Official ThinkTech Wordmark (matching Splash) -->
+            <!-- Official ThinkTech Optical Wordmark (InterDisplay Medium + Bold matching Splash) -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -57,33 +57,34 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/plus_jakarta_sans_regular"
+                    android:fontFamily="@font/inter_display_medium"
                     android:includeFontPadding="false"
-                    android:letterSpacing="-0.04"
-                    android:text="think"
-                    android:textColor="@color/harmony_ink"
+                    android:letterSpacing="-0.032"
+                    android:text="Think"
+                    android:textColor="#1D1D1F"
                     android:textSize="36sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/plus_jakarta_sans_extrabold"
+                    android:layout_marginStart="-1dp"
+                    android:fontFamily="@font/inter_display_bold"
                     android:includeFontPadding="false"
-                    android:letterSpacing="-0.04"
-                    android:text="tech"
+                    android:letterSpacing="-0.032"
+                    android:text="Tech"
                     android:textColor="@color/harmony_blue"
                     android:textSize="36sp" />
             </LinearLayout>
 
-            <!-- Subtitle -->
+            <!-- Subtitle (Inter Optical Text matching Apple SF Pro Text) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:fontFamily="@font/plus_jakarta_sans_medium"
-                android:letterSpacing="0.005"
+                android:layout_marginTop="9dp"
+                android:fontFamily="@font/inter_text_regular"
+                android:letterSpacing="0.01"
                 android:text="Intelligent Living, Effortlessly Unified."
-                android:textColor="@color/harmony_ink_secondary"
+                android:textColor="#6E6E73"
                 android:textSize="14sp" />
 
         </LinearLayout>

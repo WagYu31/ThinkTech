@@ -330,10 +330,10 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
         }
 
         // 2c. Cyan wireless origin dot with harmonic pop (settles rock-solid, no blinking)
-        val dotT = normalized(p, 0.38f, 0.58f)
+        val dotT = normalized(p, 0.34f, 0.54f)
         if (dotT > 0f) {
             val dotScale = evalHarmonicSpring(dotT, damping = 0.58f, omega = 14f).coerceAtLeast(0f)
-            dotPaint.alpha = (evalEase(p, 0.38f, 0.44f, appleEaseOut) * 255f).toInt().coerceIn(0, 255)
+            dotPaint.alpha = (evalEase(p, 0.34f, 0.40f, appleEaseOut) * 255f).toInt().coerceIn(0, 255)
             canvas.save()
             canvas.scale(dotScale, dotScale, 50f, 16f)
             canvas.drawCircle(50f, 16f, 3.55f, dotPaint)
@@ -341,7 +341,7 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
         }
 
         // 2d. Inner wireless arc sweep via PathMeasure
-        val arc1Prog = evalEase(p, 0.43f, 0.56f, appleEaseOut)
+        val arc1Prog = evalEase(p, 0.39f, 0.52f, appleEaseOut)
         if (arc1Prog > 0.001f) {
             arc1SegPath.reset()
             arc1Measure.getSegment(0f, arc1Measure.length * arc1Prog, arc1SegPath, true)
@@ -350,7 +350,7 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
         }
 
         // 2e. Outer wireless arc sweep via PathMeasure
-        val arc2Prog = evalEase(p, 0.49f, 0.64f, appleEaseOut)
+        val arc2Prog = evalEase(p, 0.45f, 0.58f, appleEaseOut)
         if (arc2Prog > 0.001f) {
             arc2SegPath.reset()
             arc2Measure.getSegment(0f, arc2Measure.length * arc2Prog, arc2SegPath, true)
@@ -361,7 +361,8 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
         canvas.restore()
 
         // 3. Signature Apple Diagonal Optical Specular Glass Sheen sweeping across the ceramic emblem
-        drawGlassSheen(canvas, p, start = 0.38f, end = 0.72f, intensity = 0.82f, sqScale = 0.76f + 0.24f * sqSpring)
+        //    and seamlessly handing off light momentum to the ThinkTech wordmark sheen (0.58..0.84)
+        drawGlassSheen(canvas, p, start = 0.36f, end = 0.66f, intensity = 0.82f, sqScale = 0.76f + 0.24f * sqSpring)
     }
 
     private fun drawGlassSheen(
