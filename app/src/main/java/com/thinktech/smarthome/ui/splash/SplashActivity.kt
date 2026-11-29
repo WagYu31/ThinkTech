@@ -86,7 +86,7 @@ class SplashActivity : AppCompatActivity() {
 
     private fun startSplashAnimation() {
         splashAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = 2650L
+            duration = 2250L
             interpolator = LinearInterpolator()
             addUpdateListener { anim ->
                 applyFrame(anim.animatedValue as Float)

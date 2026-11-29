@@ -23,13 +23,11 @@ import kotlin.math.sin
  * Apple-caliber 60/120fps Hardware-Accelerated Motion Emblem for ThinkTech Smart Home.
  *
  * Choreography (normalized progress 0.0 -> 1.0):
- *  - 0.00..0.28 : Porcelain studio spotlight bloom + laser-sharp PathMeasure wireframe house draw
- *  - 0.20..0.52 : Sculpted ceramic squircle materializes with real underdamped harmonic spring physics,
+ *  - 0.02..0.27 : Laser-sharp PathMeasure wireframe house draw with subtle luminous tip
+ *  - 0.14..0.54 : Sculpted ceramic squircle materializes with underdamped harmonic spring physics,
  *                 house fills with deep optical sapphire gradient, T cutout carves cleanly
- *  - 0.36..0.74 : Signature diagonal glass specular sheen glides smoothly across the ceramic emblem
- *  - 0.38..0.68 : Cyan wireless dot pops with spring momentum + dual arcs sweep outward via PathMeasure
- *  - 0.44..0.96 : Two feather-light concentric optical sonar rings expand & dissolve into porcelain
- *  - 0.68..0.92 : Staggered luminous wave shimmer across the wireless signal arcs
+ *  - 0.38..0.64 : Cyan wireless dot pops with spring momentum + dual arcs sweep outward via PathMeasure
+ *  - 0.38..0.72 : Signature diagonal glass specular sheen glides smoothly inside the ceramic emblem
  */
 class ThinkTechSplashLogoView @JvmOverloads constructor(
     context: Context,
@@ -41,9 +39,7 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
     private val appleEaseInOut = PathInterpolator(0.42f, 0f, 0.58f, 1f)
 
     // Pre-allocated paints (zero per-frame allocations in onDraw)
-    private val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-    private val sonarPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
 
     private val squircleFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val squircleRimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
@@ -153,8 +149,8 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
         centerX = w * 0.5f
         centerY = h * 0.5f
 
-        // Sculpted Apple ceramic squircle ~116dp centered inside the unclipped sonar canvas
-        squircleSize = minOf(w * 0.44f, h * 0.48f, 116f * density)
+        // Sculpted Apple ceramic squircle ~116dp centered cleanly inside stage
+        squircleSize = minOf(w * 0.68f, h * 0.72f, 116f * density)
         squircleRadius = squircleSize * 0.275f
         val half = squircleSize * 0.5f
         squircleRect.set(centerX - half, centerY - half, centerX + half, centerY + half)
@@ -167,31 +163,17 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
         emblemOffsetX = centerX - 34f * emblemScale + 2.2f * density
         emblemOffsetY = centerY - 31f * emblemScale
 
-        // Studio porcelain spotlight halo
-        haloPaint.shader = RadialGradient(
-            centerX,
-            centerY,
-            minOf(w, h) * 0.50f,
-            intArrayOf(
-                Color.argb(38, 10, 89, 247),
-                Color.argb(14, 0, 168, 216),
-                Color.TRANSPARENT
-            ),
-            floatArrayOf(0f, 0.52f, 1f),
-            Shader.TileMode.CLAMP
-        )
-
         // Realistic soft GPU contact + ambient shadow beneath ceramic squircle
         shadowPaint.shader = RadialGradient(
             centerX,
-            centerY + squircleSize * 0.10f,
-            squircleSize * 0.72f,
+            centerY + squircleSize * 0.08f,
+            squircleSize * 0.66f,
             intArrayOf(
-                Color.argb(34, 10, 28, 66),
-                Color.argb(12, 10, 28, 66),
+                Color.argb(30, 10, 28, 66),
+                Color.argb(10, 10, 28, 66),
                 Color.TRANSPARENT
             ),
-            floatArrayOf(0f, 0.58f, 1f),
+            floatArrayOf(0f, 0.56f, 1f),
             Shader.TileMode.CLAMP
         )
 
@@ -264,24 +246,8 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
         if (width == 0 || height == 0) return
 
         val p = progress
-        val density = resources.displayMetrics.density
 
-        // 1. Studio porcelain spotlight halo bloom
-        val haloEase = evalEase(p, 0.00f, 0.30f, appleEaseOut)
-        if (haloEase > 0.001f) {
-            val haloScale = 0.72f + 0.28f * haloEase
-            haloPaint.alpha = (haloEase * 255f).toInt().coerceIn(0, 255)
-            canvas.save()
-            canvas.scale(haloScale, haloScale, centerX, centerY)
-            canvas.drawCircle(centerX, centerY, minOf(width, height) * 0.50f, haloPaint)
-            canvas.restore()
-        }
-
-        // 2. Two feather-light expanding concentric optical sonar ripples
-        drawSonarRipple(canvas, p, start = 0.44f, end = 0.88f, color = Color.rgb(0, 168, 216), maxAlpha = 68, strokeDp = 1.4f * density)
-        drawSonarRipple(canvas, p, start = 0.56f, end = 0.96f, color = Color.rgb(10, 89, 247), maxAlpha = 46, strokeDp = 1.1f * density)
-
-        // 3. Sculpted Apple Ceramic Squircle Housing with true underdamped harmonic spring physics
+        // 1. Sculpted Apple Ceramic Squircle Housing with true underdamped harmonic spring physics
         val sqT = normalized(p, 0.14f, 0.52f)
         val sqSpring = if (sqT <= 0f) 0f else evalHarmonicSpring(sqT, damping = 0.68f, omega = 11.5f)
         val sqAlpha = evalEase(p, 0.14f, 0.30f, appleEaseOut)
@@ -293,7 +259,7 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
             shadowPaint.alpha = (sqAlpha * 255f).toInt().coerceIn(0, 255)
             canvas.save()
             canvas.scale(sqScale, sqScale, centerX, centerY)
-            canvas.drawCircle(centerX, centerY + squircleSize * 0.10f, squircleSize * 0.72f, shadowPaint)
+            canvas.drawCircle(centerX, centerY + squircleSize * 0.08f, squircleSize * 0.66f, shadowPaint)
 
             // Ceramic squircle fill + specular rim
             squircleFillPaint.alpha = (sqAlpha * 255f).toInt().coerceIn(0, 255)
@@ -363,65 +329,39 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
             }
         }
 
-        // 4c. Cyan wireless origin dot with harmonic pop + staggered wave shimmer
+        // 2c. Cyan wireless origin dot with harmonic pop (settles rock-solid, no blinking)
         val dotT = normalized(p, 0.38f, 0.58f)
         if (dotT > 0f) {
             val dotScale = evalHarmonicSpring(dotT, damping = 0.58f, omega = 14f).coerceAtLeast(0f)
-            val pulse = evalSignalWave(p, delay = 0f)
-            dotPaint.alpha = (evalEase(p, 0.38f, 0.44f, appleEaseOut) * pulse * 255f).toInt().coerceIn(0, 255)
+            dotPaint.alpha = (evalEase(p, 0.38f, 0.44f, appleEaseOut) * 255f).toInt().coerceIn(0, 255)
             canvas.save()
             canvas.scale(dotScale, dotScale, 50f, 16f)
             canvas.drawCircle(50f, 16f, 3.55f, dotPaint)
             canvas.restore()
         }
 
-        // 4d. Inner wireless arc sweep via PathMeasure
+        // 2d. Inner wireless arc sweep via PathMeasure
         val arc1Prog = evalEase(p, 0.43f, 0.56f, appleEaseOut)
         if (arc1Prog > 0.001f) {
             arc1SegPath.reset()
             arc1Measure.getSegment(0f, arc1Measure.length * arc1Prog, arc1SegPath, true)
-            val pulse = evalSignalWave(p, delay = 0.04f)
-            arc1Paint.alpha = (arc1Prog.coerceAtMost(1f) * pulse * 255f).toInt().coerceIn(0, 255)
+            arc1Paint.alpha = (arc1Prog.coerceAtMost(1f) * 255f).toInt().coerceIn(0, 255)
             canvas.drawPath(arc1SegPath, arc1Paint)
         }
 
-        // 4e. Outer wireless arc sweep via PathMeasure
+        // 2e. Outer wireless arc sweep via PathMeasure
         val arc2Prog = evalEase(p, 0.49f, 0.64f, appleEaseOut)
         if (arc2Prog > 0.001f) {
             arc2SegPath.reset()
             arc2Measure.getSegment(0f, arc2Measure.length * arc2Prog, arc2SegPath, true)
-            val pulse = evalSignalWave(p, delay = 0.08f)
-            arc2Paint.alpha = (arc2Prog.coerceAtMost(1f) * pulse * 255f).toInt().coerceIn(0, 255)
+            arc2Paint.alpha = (arc2Prog.coerceAtMost(1f) * 255f).toInt().coerceIn(0, 255)
             canvas.drawPath(arc2SegPath, arc2Paint)
         }
 
         canvas.restore()
 
-        // 5. Signature Apple Diagonal Optical Specular Glass Sheen sweeping across the ceramic emblem
+        // 3. Signature Apple Diagonal Optical Specular Glass Sheen sweeping across the ceramic emblem
         drawGlassSheen(canvas, p, start = 0.38f, end = 0.72f, intensity = 0.82f, sqScale = 0.76f + 0.24f * sqSpring)
-    }
-
-    private fun drawSonarRipple(
-        canvas: Canvas,
-        p: Float,
-        start: Float,
-        end: Float,
-        color: Int,
-        maxAlpha: Int,
-        strokeDp: Float
-    ) {
-        val t = normalized(p, start, end)
-        if (t <= 0f || t >= 1f) return
-        val eased = appleEaseOut.getInterpolation(t)
-        val safeEdge = minOf(centerX, centerY, width - centerX, height - centerY) - strokeDp * 2f
-        val startRadius = squircleSize * 0.48f
-        val maxRadius = minOf(squircleSize * 1.04f, safeEdge).coerceAtLeast(startRadius + 1f)
-        val radius = startRadius + (maxRadius - startRadius) * eased
-        val fade = sin(PI * t).toFloat() * (1f - t * 0.35f)
-        sonarPaint.color = color
-        sonarPaint.strokeWidth = strokeDp * (1.1f - 0.5f * eased)
-        sonarPaint.alpha = (maxAlpha * fade).toInt().coerceIn(0, 255)
-        canvas.drawCircle(centerX, centerY, radius, sonarPaint)
     }
 
     private fun drawGlassSheen(
@@ -459,13 +399,6 @@ class ThinkTechSplashLogoView @JvmOverloads constructor(
         val decay = exp((-damping * omega * t).toDouble()).toFloat()
         val omegaD = omega * kotlin.math.sqrt((1f - damping * damping).coerceAtLeast(0.01f))
         return 1f - decay * cos((omegaD * t).toDouble()).toFloat()
-    }
-
-    /** Graceful staggered signal wave dip-and-brighten at 0.68..0.90 */
-    private fun evalSignalWave(p: Float, delay: Float): Float {
-        val t = normalized(p - delay, 0.68f, 0.88f)
-        if (t <= 0f || t >= 1f) return 1f
-        return 1f - 0.52f * sin(PI * t).toFloat()
     }
 
     private fun normalized(p: Float, start: Float, end: Float): Float {

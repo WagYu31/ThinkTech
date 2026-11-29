@@ -17,11 +17,11 @@
         android:orientation="vertical"
         android:paddingBottom="44dp">
 
-        <!-- Generous Unclipped Optical Stage for Ceramic Squircle, Specular Sheen & Sonar Ripples -->
+        <!-- Clean Optical Stage for Ceramic Squircle & Specular Glass Sheen -->
         <com.thinktech.smarthome.ui.splash.ThinkTechSplashLogoView
             android:id="@+id/splashLogoView"
-            android:layout_width="280dp"
-            android:layout_height="256dp"
+            android:layout_width="180dp"
+            android:layout_height="176dp"
             android:contentDescription="Logo ThinkTech" />
 
         <!-- Masked Kinetic Wordmark Container (Spring Rise + Apple Kerning Settlement) -->
@@ -29,7 +29,7 @@
             android:id="@+id/wordmarkMask"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="-38dp"
+            android:layout_marginTop="2dp"
             android:clipChildren="true"
             android:clipToPadding="true"
             android:gravity="bottom"
